@@ -1,0 +1,50 @@
+/* Estilos específicos y utilitarios para App NEXORA */
+
+.nexora-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Efectos de brillo en acentos */
+.text-cyan {
+  color: var(--c-cyan) !important;
+}
+
+.text-white {
+  color: var(--c-white) !important;
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 12px rgba(53, 215, 242, 0.5);
+}
+
+/* Mostrar pill de estado activo en desktop */
+@media (min-width: 1080px) {
+  .header-status-pill {
+    display: inline-flex !important;
+  }
+}
+
+/* Animación sutil de pulso para badges */
+@keyframes subtlePulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.pulse-badge {
+  animation: subtlePulse 3s infinite ease-in-out;
+}
+
+/* Estilos de accesibilidad para focus */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--c-cyan);
+  outline-offset: 2px;
+}

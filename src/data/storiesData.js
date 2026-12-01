@@ -1,66 +1,64 @@
-// Historias de inspiración para NEXORA
-// Nota: Casos demostrativos estructurados con propósitos educativos y de motivación.
+// Historias juveniles de demostración para NEXORA
 
 export const STORIES_DATA = [
   {
-    id: "story-1",
-    tag: "Mujeres en la Ciencia",
+    id: "demo-story-1",
+    isDemo: true,
+    tag: "Ciencia y Tecnología",
     name: "Katia Murayari",
     age: "17 años",
-    location: "Belén, Iquitos",
-    role: "Investigadora escolar en biotecnología",
-    quote: "La ciencia no solo se hace en laboratorios lejanos; los ríos y bosques de Loreto son la mayor biblioteca natural del planeta.",
-    bio: "Desde su colegio en Belén, Katia investigó cómo semillas autóctonas pueden servir como coagulantes naturales para filtrar agua de río. Gracias a una mentoría científica, presentó su proyecto en ferias de innovación y hoy lidera el semillero de robótica de su escuela.",
-    keyAchievement: "Diseñó un filtro ecológico de bajo costo con plantas loretanas",
-    badgeColor: "#35D7F2"
+    location: "Belén, Iquitos (Ejemplo)",
+    title: "Un filtro ecológico nacido en las aulas de Belén",
+    shortDescription: "Investigó semillas amazónicas para purificar agua de río y presentó su prototipo en la feria escolar EUREKA.",
+    fullStory: "Historia ilustrativa: Desde su colegio en Belén, Katia exploró cómo materiales naturales de la región podían mejorar el acceso a agua limpia. Con el acompañamiento de su docente asesor y su Club de Ciencia escolar, presentó su solución tecnológica en la etapa regional, motivando a más chicas a postular a carreras STEM.",
+    achievement: "Proyecto destacado en feria escolar regional (Ejemplo)",
+    avatarBg: "var(--p-lila-bg)",
+    avatarColor: "var(--p-lila-text)",
+    imageUrl: "/images/opp-vocational.jpg"
   },
   {
-    id: "story-2",
-    tag: "Jóvenes Emprendedores",
-    name: "Mateo Chota & Red Juvenil",
-    age: "19 años",
-    location: "Punchana, Loreto",
-    role: "Co-fundador de bio-emprendimiento sostenible",
-    quote: "El camu camu y el aguaje tienen el potencial de alimentar al mundo respetando los ciclos del bosque.",
-    bio: "Con el apoyo de un fondo semilla para jóvenes de Loreto, Mateo y su equipo crearon una pequeña cooperativa que procesa pulpas de frutos amazónicos con energía solar, pagando precios justos a familias recolectoras de las cuencas fluviales.",
-    keyAchievement: "Benefició a más de 30 familias recolectoras con comercio justo",
-    badgeColor: "#00C49F"
+    id: "demo-story-2",
+    isDemo: true,
+    tag: "Emprendimiento",
+    name: "Mateo Chota",
+    age: "21 años",
+    location: "Punchana, Loreto (Ejemplo)",
+    title: "Bio-emprendimiento juvenil con frutos de la selva",
+    shortDescription: "Lidera un prototipo de procesamiento sostenible de camu camu con energía solar y comercio justo.",
+    fullStory: "Historia ilustrativa: Mateo y su equipo de jóvenes de Punchana desarrollaron un Producto Mínimo Viable para deshidratar frutos amazónicos con secadores solares. Su meta es escalar el proyecto mediante programas nacionales como StartUp Perú y conectar con mercados sostenibles.",
+    achievement: "Prototipo de bio-negocio amazónico validado (Ejemplo)",
+    avatarBg: "var(--p-peach-bg)",
+    avatarColor: "var(--p-peach-text)",
+    imageUrl: "/images/opp-startup.jpg"
   },
   {
-    id: "story-3",
-    tag: "Liderazgo Juvenil",
+    id: "demo-story-3",
+    isDemo: true,
+    tag: "Liderazgo Femenino",
     name: "Luciana Reátegui",
     age: "16 años",
-    location: "San Juan Bautista, Loreto",
-    role: "Vocera juvenil por la educación y la infancia",
-    quote: "Cuando una chica de la Amazonía alza su voz con fundamentos, no habla solo por ella: habla por toda su comunidad.",
-    bio: "Luciana participó en asambleas juveniles escolares y representó a los estudiantes de Loreto en foros nacionales de cambio climático. Organiza círculos de lectura y debate para que más adolescentes pierdan el miedo a hablar en público.",
-    keyAchievement: "Elegida delegada estudiantil en el Encuentro Nacional de Juventudes",
-    badgeColor: "#9D4EDD"
+    location: "San Juan Bautista (Ejemplo)",
+    title: "Voces jóvenes que impulsan la lectura en su comunidad",
+    shortDescription: "Organizó círculos semanales de debate, oratoria y escritura creativa para adolescentes de su distrito.",
+    fullStory: "Historia ilustrativa: Convencida de que la palabra abre caminos, Luciana inició encuentros de lectura juvenil en su colegio. Su liderazgo comunitario refleja el perfil que buscan programas internacionales como Youth Ambassadors.",
+    achievement: "Club estudiantil de oratoria y liderazgo (Ejemplo)",
+    avatarBg: "var(--p-pink-bg)",
+    avatarColor: "var(--p-pink-text)",
+    imageUrl: "/images/opp-writing.jpg"
   },
   {
-    id: "story-4",
-    tag: "Superación Académica",
+    id: "demo-story-4",
+    isDemo: true,
+    tag: "Educación Superior",
     name: "Javier Huansi",
     age: "20 años",
-    location: "Nauta, Loreto",
-    role: "Becario universitario en Ingeniería de Sistemas",
-    quote: "Estudiaba a la luz de una lámpara recargable, pero sabía que con perseverancia y postulando a las convocatorias correctas, la meta era posible.",
-    bio: "Hijo de pescadores artesanales de Nauta, Javier postuló a una beca de pregrado integral tras culminar la secundaria como primer puesto. Actualmente cursa el 5° ciclo con honores y desarrolla una app comunitaria para alertar crecidas de ríos.",
-    keyAchievement: "Ganador de beca completa con financiamiento universitario integral",
-    badgeColor: "#1769FF"
-  },
-  {
-    id: "story-5",
-    tag: "Participación Comunitaria",
-    name: "Sayri & Club de Jóvenes del Río",
-    age: "15 a 18 años",
-    location: "Comunidades del Río Amazonas, Maynas",
-    role: "Voluntarios de alfabetización digital y robótica",
-    quote: "La tecnología compartida se multiplica: enseñar lo que aprendes es la mejor forma de liderar.",
-    bio: "Un grupo de estudiantes de secundaria se organizó para llevar talleres itinerantes de robótica básica con materiales reciclados a niños y niñas de caseríos ribereños que no cuentan con computadoras permanentes.",
-    keyAchievement: "Capacitó a más de 200 niñas y niños de caseríos rurales",
-    badgeColor: "#FFB703"
+    location: "Nauta, Loreto (Ejemplo)",
+    title: "De Nauta a diseñar alertas digitales para crecidas de ríos",
+    shortDescription: "Estudiante becado que prototipa herramientas tecnológicas sencillas para comunidades ribereñas.",
+    fullStory: "Historia ilustrativa: Tras culminar el colegio en Nauta con alto rendimiento y postular a una beca integral de pregrado, Javier estudia ingeniería y desarrolla aplicaciones comunitarias pensadas para la realidad fluvial de Loreto.",
+    achievement: "Becario universitario en tecnología (Ejemplo)",
+    avatarBg: "var(--p-mint-bg)",
+    avatarColor: "var(--p-mint-text)",
+    imageUrl: "/images/hero-youth.jpg"
   }
 ];
-

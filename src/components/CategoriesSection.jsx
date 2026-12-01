@@ -1,12 +1,11 @@
 import React from 'react';
-import { CATEGORIES_DATA } from '../data/categoriesData';
 import {
   IconGraduation,
   IconRocket,
   IconCpu,
   IconAward,
   IconTrophy,
-  IconGlobe,
+  IconUsers,
   IconChevronRight,
   IconSparkles
 } from './Icons';
@@ -14,168 +13,123 @@ import {
 const getCategoryIcon = (iconName) => {
   switch (iconName) {
     case 'graduation-cap':
-      return <IconGraduation size={26} />;
+      return <IconGraduation size={24} />;
     case 'rocket':
-      return <IconRocket size={26} />;
+      return <IconRocket size={24} />;
     case 'cpu':
-      return <IconCpu size={26} />;
+      return <IconCpu size={24} />;
     case 'award':
-      return <IconAward size={26} />;
+      return <IconAward size={24} />;
+    case 'users':
+      return <IconUsers size={24} />;
     case 'trophy':
-      return <IconTrophy size={26} />;
-    case 'globe':
-      return <IconGlobe size={26} />;
+      return <IconTrophy size={24} />;
     default:
-      return <IconSparkles size={26} />;
+      return <IconSparkles size={24} />;
   }
 };
 
-export const CategoriesSection = ({ onSelectCategory }) => {
+export const CategoriesSection = ({ categories, onSelectCategory }) => {
   return (
     <section id="categorias" className="section section-white">
       <div className="container">
         <div className="section-header">
-          <div className="section-badge badge-blue">
-            <IconSparkles size={16} />
-            <span>Áreas de Oportunidad</span>
+          <div className="section-badge badge-emerald">
+            <IconSparkles size={15} />
+            <span>Categorías NEXORA</span>
           </div>
           <h2 className="section-title">
-            Explora las 6 Categorías Formativas de NEXORA
+            Explora según tus intereses
           </h2>
           <p className="section-subtitle">
-            Diseñadas para acompañar cada vocación: desde financiamiento educativo y retos científicos
-            hasta bio-negocios y cumbres juveniles globales.
+            Haz clic en cualquier categoría para filtrar al instante las oportunidades disponibles.
           </p>
         </div>
 
-        {/* Grilla de 6 Categorías */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-          gap: '1.75rem'
+          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          gap: '1.35rem'
         }}>
-          {CATEGORIES_DATA.map((cat) => (
-            <div
+          {categories.map((cat) => (
+            <button
               key={cat.id}
+              type="button"
               onClick={() => onSelectCategory(cat.name)}
               style={{
-                background: '#FFFFFF',
+                textAlign: 'left',
+                background: 'var(--c-cream)',
                 borderRadius: 'var(--radius-lg)',
-                padding: '2rem',
-                border: '1.5px solid var(--c-border-light)',
-                boxShadow: 'var(--shadow-sm)',
+                padding: '1.5rem',
+                border: '1.5px solid var(--c-border)',
+                boxShadow: 'var(--shadow-xs)',
                 transition: 'all var(--trans-base)',
-                cursor: 'pointer',
                 display: 'flex',
                 flexDirection: 'column',
+                gap: '0.85rem',
                 position: 'relative',
                 overflow: 'hidden'
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-6px)';
-                e.currentTarget.style.boxShadow = 'var(--shadow-lg)';
-                e.currentTarget.style.borderColor = cat.accent;
+                e.currentTarget.style.transform = 'translateY(-4px)';
+                e.currentTarget.style.boxShadow = 'var(--shadow-md)';
+                e.currentTarget.style.borderColor = 'var(--c-emerald)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = 'var(--shadow-sm)';
-                e.currentTarget.style.borderColor = 'var(--c-border-light)';
+                e.currentTarget.style.boxShadow = 'var(--shadow-xs)';
+                e.currentTarget.style.borderColor = 'var(--c-border)';
               }}
             >
-              {/* Barra superior de acento */}
-              <div style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                right: 0,
-                height: 4,
-                background: cat.accent
-              }} />
-
-              {/* Cabecera de la tarjeta */}
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
                 <div style={{
-                  width: 52,
-                  height: 52,
-                  borderRadius: 'var(--radius-md)',
-                  background: `rgba(${cat.accent === '#1769FF' ? '23, 105, 255' : cat.accent === '#35D7F2' ? '53, 215, 242' : '0, 196, 159'}, 0.12)`,
-                  color: cat.accent,
+                  width: 48,
+                  height: 48,
+                  borderRadius: '14px',
+                  background: cat.bgColor,
+                  color: cat.textColor,
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: `0 4px 12px ${cat.accent}20`
+                  justifyContent: 'center'
                 }}>
                   {getCategoryIcon(cat.icon)}
                 </div>
 
                 <span style={{
-                  fontSize: '0.75rem',
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  padding: '0.25rem 0.75rem',
+                  background: cat.bgColor,
+                  color: cat.textColor,
+                  padding: '0.25rem 0.7rem',
                   borderRadius: 'var(--radius-full)',
-                  background: 'var(--c-light-gray)',
-                  color: 'var(--text-secondary)',
-                  border: '1px solid var(--c-border-light)'
+                  fontSize: '0.72rem',
+                  fontWeight: 700
                 }}>
                   {cat.badge}
                 </span>
               </div>
 
-              {/* Título y descripción */}
-              <h3 style={{ fontSize: '1.25rem', marginBottom: '0.6rem', color: 'var(--c-dark-blue)' }}>
-                {cat.name}
-              </h3>
-
-              <p style={{
-                color: 'var(--text-secondary)',
-                fontSize: '0.925rem',
-                lineHeight: 1.55,
-                marginBottom: '1.5rem',
-                flexGrow: 1
-              }}>
-                {cat.description}
-              </p>
-
-              {/* Ejemplos de Convocatorias en la Categoría */}
-              <div style={{
-                background: 'var(--c-light-gray)',
-                borderRadius: 'var(--radius-sm)',
-                padding: '0.75rem 1rem',
-                marginBottom: '1.25rem'
-              }}>
-                <span style={{ fontSize: '0.725rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', display: 'block', marginBottom: '0.35rem' }}>
-                  Ejemplos en esta categoría:
-                </span>
-                <ul style={{ listStyle: 'none', paddingLeft: 0, margin: 0, fontSize: '0.825rem', color: 'var(--c-dark-blue)' }}>
-                  {cat.sampleOpportunities.map((sample, idx) => (
-                    <li key={idx} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.2rem' }}>
-                      <span style={{ color: cat.accent, fontWeight: 'bold' }}>•</span>
-                      <span>{sample}</span>
-                    </li>
-                  ))}
-                </ul>
+              <div>
+                <h3 style={{ fontSize: '1.15rem', marginBottom: '0.35rem' }}>{cat.name}</h3>
+                <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                  {cat.description}
+                </p>
               </div>
 
-              {/* Botón de acceso */}
               <div style={{
-                display: 'flex',
+                marginTop: 'auto',
+                display: 'inline-flex',
                 alignItems: 'center',
-                justifyContent: 'space-between',
-                color: 'var(--c-bright-blue)',
-                fontWeight: 600,
-                fontSize: '0.9rem',
-                paddingTop: '0.75rem',
-                borderTop: '1px solid var(--c-border-light)'
+                gap: '0.35rem',
+                color: 'var(--c-emerald)',
+                fontSize: '0.85rem',
+                fontWeight: 700
               }}>
-                <span>Ver oportunidades de {cat.name}</span>
-                <IconChevronRight size={18} />
+                <span>Ver oportunidades</span>
+                <IconChevronRight size={15} />
               </div>
-            </div>
+            </button>
           ))}
         </div>
       </div>
     </section>
   );
 };
-

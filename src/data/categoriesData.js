@@ -1,59 +1,64 @@
-// Categorías oficiales de NEXORA
+// Categorías oficiales de NEXORA (6 áreas formativas)
 
 export const CATEGORIES_DATA = [
   {
-    id: "cat-1",
+    id: "cat-becas",
     name: "Becas y educación",
     icon: "graduation-cap",
-    description: "Becas integrales, financiamiento universitario, preuniversitario, cursos especializados y formación de excelencia.",
-    badge: "Alta demanda",
-    accent: "#1769FF",
-    sampleOpportunities: ["Beca Semillero Amazónico STEM", "Beca de Pregrado Excelencia Universitaria"]
+    description: "Becas integrales, financiamiento universitario, cursos especializados y formación académica.",
+    badge: "Educación",
+    bgColor: "var(--p-pink-bg)",
+    blobColor: "var(--p-pink-blob)",
+    textColor: "var(--p-pink-text)"
   },
   {
-    id: "cat-2",
+    id: "cat-emprendimiento",
     name: "Emprendimiento",
     icon: "rocket",
-    description: "Fondos semilla, incubadoras, modelos de negocio sostenibles, bio-comercio y mentoría empresarial para jóvenes.",
+    description: "Incubadoras, bio-negocios amazónicos, modelos sostenibles y mentoría para jóvenes creadores.",
     badge: "Innovación",
-    accent: "#00C49F",
-    sampleOpportunities: ["Fondo Semilla: Bio-Emprendimientos Jóvenes", "Incubadora de Startups 'Selva Tech'"]
+    bgColor: "var(--p-peach-bg)",
+    blobColor: "var(--p-peach-blob)",
+    textColor: "var(--p-peach-text)"
   },
   {
-    id: "cat-3",
+    id: "cat-tecnologia",
     name: "Tecnología y ciencia",
     icon: "cpu",
-    description: "Bootcamps de programación, inteligencia artificial, robótica, clubes científicos y astronomía aplicada a la selva.",
-    badge: "Futuro digital",
-    accent: "#35D7F2",
-    sampleOpportunities: ["Bootcamp Juvenil de IA y Datos", "Cumbre Global de Jóvenes Científicas"]
+    description: "Ciencia aplicada, inteligencia artificial, robótica, biotecnología y semilleros de investigación.",
+    badge: "STEM",
+    bgColor: "var(--p-lila-bg)",
+    blobColor: "var(--p-lila-blob)",
+    textColor: "var(--p-lila-text)"
   },
   {
-    id: "cat-4",
+    id: "cat-liderazgo",
     name: "Liderazgo",
     icon: "award",
-    description: "Programas de oratoria, diplomacia juvenil, gestión comunitaria y empoderamiento de lideresas adolescentes.",
-    badge: "Empoderamiento",
-    accent: "#9D4EDD",
-    sampleOpportunities: ["Academia de Mujeres Líderes Comunitarias", "Programa de Exploración Vocacional"]
+    description: "Orientación vocacional, oratoria, gestión comunitaria y programas de desarrollo personal.",
+    badge: "Vocación",
+    bgColor: "var(--p-mint-bg)",
+    blobColor: "var(--p-mint-blob)",
+    textColor: "var(--p-mint-text)"
   },
   {
-    id: "cat-5",
-    name: "Concursos",
+    id: "cat-mujeres",
+    name: "Mujeres que impulsan",
+    icon: "users",
+    description: "Espacios de creación, liderazgo femenino, mentorías y visibilidad para jóvenes mujeres de Loreto.",
+    badge: "Talento Femenino",
+    bgColor: "var(--p-violet-bg)",
+    blobColor: "var(--p-violet-blob)",
+    textColor: "var(--p-violet-text)"
+  },
+  {
+    id: "cat-concursos",
+    name: "Concursos y experiencias",
     icon: "trophy",
-    description: "Olimpiadas escolares, hackathones, retos de innovación climática y premios a la creatividad loretana.",
-    badge: "Desafíos",
-    accent: "#FFB703",
-    sampleOpportunities: ["Olimpiada Escolar de Robótica y Ciencias", "Concurso Nacional de Energías Limpias"]
-  },
-  {
-    id: "cat-6",
-    name: "Intercambios y experiencias internacionales",
-    icon: "globe",
-    description: "Pasantías estudiantiles, cumbres mundiales, campamentos internacionales y programas con todo pagado.",
-    badge: "Conexión global",
-    accent: "#FB8500",
-    sampleOpportunities: ["Intercambio Juvenil 'Voces del Agua y la Amazonía'"]
+    description: "Retos nacionales, olimpiadas escolares, intercambios y premios a la innovación juvenil.",
+    badge: "Experiencias",
+    bgColor: "var(--p-sky-bg)",
+    blobColor: "var(--p-sky-blob)",
+    textColor: "var(--p-sky-text)"
   }
 ];
-

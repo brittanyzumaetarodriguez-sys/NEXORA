@@ -1,660 +1,378 @@
 import React, { useState, useMemo } from 'react';
-import { OPPORTUNITIES_DATA } from '../data/opportunitiesData';
-import { CATEGORIES_DATA } from '../data/categoriesData';
 import {
   IconSearch,
   IconCalendar,
   IconMapPin,
   IconHeart,
-  IconExternalLink,
+  IconChevronRight,
   IconSparkles,
-  IconAward,
-  IconX
+  IconUsers,
+  IconMonitor,
+  IconInfo,
+  IconRefresh
 } from './Icons';
+import { OpportunityIllustration } from './Illustrations';
 
 export const OpportunitiesSection = ({
+  opportunities,
+  categories,
   selectedCategory,
   onCategoryChange,
-  searchTerm: controlledSearchTerm = '',
+  searchTerm,
   onSearchChange,
-  selectedScope: controlledScope = 'Todos',
-  onScopeChange,
+  selectedLocation = 'Todas',
+  onLocationChange,
+  selectedAge = 'Todas',
+  onAgeChange,
   onOpenDetails,
   favorites,
   onToggleFavorite
 }) => {
-  const [internalSearchTerm, setInternalSearchTerm] = useState('');
-  const [internalScope, setInternalScope] = useState('Todos');
-  const [selectedAge, setSelectedAge] = useState('Todas');
-  const [selectedModality, setSelectedModality] = useState('Todas');
+  const [internalAge, setInternalAge] = useState('Todas');
+  const [internalLocation, setInternalLocation] = useState('Todas');
   const [selectedProgramType, setSelectedProgramType] = useState('Todos');
-  const [womenFocusOnly, setWomenFocusOnly] = useState(false);
+  const [selectedModality, setSelectedModality] = useState('Todas');
+  const [featuredOnly, setFeaturedOnly] = useState(false);
 
-  const activeSearchTerm = onSearchChange ? controlledSearchTerm : internalSearchTerm;
-  const setSearchTerm = onSearchChange || setInternalSearchTerm;
+  const activeAge = onAgeChange ? selectedAge : internalAge;
+  const setAge = onAgeChange || setInternalAge;
+  const activeLocation = onLocationChange ? selectedLocation : internalLocation;
+  const setLocation = onLocationChange || setInternalLocation;
 
-  const activeScope = onScopeChange ? controlledScope : internalScope;
-  const setSelectedScope = onScopeChange || setInternalScope;
-
-  // Filtrado reactivo de datos
-  const filteredOpportunities = useMemo(() => {
-    return OPPORTUNITIES_DATA.filter((item) => {
-      // Búsqueda por texto (nombre, descripción, institución, etiquetas, alcance)
-      const matchesSearch = activeSearchTerm.trim() === '' ||
-        item.title.toLowerCase().includes(activeSearchTerm.toLowerCase()) ||
-        item.description.toLowerCase().includes(activeSearchTerm.toLowerCase()) ||
-        item.institution.toLowerCase().includes(activeSearchTerm.toLowerCase()) ||
-        item.scopeDetail.toLowerCase().includes(activeSearchTerm.toLowerCase()) ||
-        item.tags.some(tag => tag.toLowerCase().includes(activeSearchTerm.toLowerCase()));
-
-      // Categoría
-      const matchesCategory = selectedCategory === 'Todas' || item.category === selectedCategory;
-
-      // Alcance
-      const matchesScope = activeScope === 'Todos' || item.scope === activeScope;
-
-      // Edad
-      const matchesAge = selectedAge === 'Todas' || item.ageGroup === selectedAge;
-
-      // Modalidad
-      const matchesModality = selectedModality === 'Todas' || item.modality === selectedModality;
-
-      // Tipo de programa
-      const matchesProgramType = selectedProgramType === 'Todos' || item.programType === selectedProgramType;
-
-      // Enfoque femenino
-      const matchesWomen = !womenFocusOnly || item.womenFocus === true;
-
-      return matchesSearch && matchesCategory && matchesScope && matchesAge && matchesModality && matchesProgramType && matchesWomen;
+  const categoryStyleMap = useMemo(() => {
+    const map = {};
+    categories.forEach((cat) => {
+      map[cat.name] = cat;
     });
-  }, [activeSearchTerm, selectedCategory, activeScope, selectedAge, selectedModality, selectedProgramType, womenFocusOnly]);
+    return map;
+  }, [categories]);
 
-  const handleResetFilters = () => {
-    setSearchTerm('');
+  const ageOptions = useMemo(() => {
+    const unique = Array.from(new Set(opportunities.map((o) => o.ageGroup).filter(Boolean)));
+    return ['Todas', ...unique];
+  }, [opportunities]);
+
+  const locationOptions = useMemo(() => {
+    const unique = Array.from(new Set(opportunities.map((o) => o.location).filter(Boolean)));
+    return ['Todas', ...unique];
+  }, [opportunities]);
+
+  const programTypeOptions = useMemo(() => {
+    const unique = Array.from(new Set(opportunities.map((o) => o.programType).filter(Boolean)));
+    return ['Todos', ...unique];
+  }, [opportunities]);
+
+  const filteredOpportunities = useMemo(() => {
+    const q = searchTerm.trim().toLowerCase();
+    return opportunities.filter((item) => {
+      const matchesSearch =
+        q === '' ||
+        item.title.toLowerCase().includes(q) ||
+        item.shortDescription.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q) ||
+        item.location.toLowerCase().includes(q) ||
+        (item.programType && item.programType.toLowerCase().includes(q));
+
+      const matchesCategory = selectedCategory === 'Todas' || item.category === selectedCategory;
+      const matchesAge = activeAge === 'Todas' || item.ageGroup === activeAge;
+      const matchesLocation = activeLocation === 'Todas' || item.location === activeLocation;
+      const matchesProgramType = selectedProgramType === 'Todos' || item.programType === selectedProgramType;
+      const matchesModality = selectedModality === 'Todas' || item.modality === selectedModality;
+      const matchesFeatured = !featuredOnly || item.featured === true;
+
+      return matchesSearch && matchesCategory && matchesAge && matchesLocation && matchesProgramType && matchesModality && matchesFeatured;
+    });
+  }, [opportunities, searchTerm, selectedCategory, activeAge, activeLocation, selectedProgramType, selectedModality, featuredOnly]);
+
+  const hasActiveFilters =
+    searchTerm !== '' ||
+    selectedCategory !== 'Todas' ||
+    activeAge !== 'Todas' ||
+    activeLocation !== 'Todas' ||
+    selectedProgramType !== 'Todos' ||
+    selectedModality !== 'Todas' ||
+    featuredOnly;
+
+  const handleClearFilters = () => {
+    onSearchChange('');
     onCategoryChange('Todas');
-    setSelectedScope('Todos');
-    setSelectedAge('Todas');
-    setSelectedModality('Todas');
+    setAge('Todas');
+    setLocation('Todas');
     setSelectedProgramType('Todos');
-    setWomenFocusOnly(false);
+    setSelectedModality('Todas');
+    setFeaturedOnly(false);
   };
 
-  const hasActiveFilters = activeSearchTerm !== '' ||
-    selectedCategory !== 'Todas' ||
-    activeScope !== 'Todos' ||
-    selectedAge !== 'Todas' ||
-    selectedModality !== 'Todas' ||
-    selectedProgramType !== 'Todos' ||
-    womenFocusOnly;
-
   return (
-    <section id="oportunidades" className="section section-light">
+    <section id="oportunidades" className="section section-cream">
       <div className="container">
-        {/* Encabezado de la sección */}
-        <div className="section-header">
-          <div className="section-badge badge-blue">
-            <IconSparkles size={16} />
-            <span>Convocatorias Abiertas</span>
+        <div className="section-header" style={{ marginBottom: '2rem' }}>
+          <div className="section-badge badge-emerald">
+            <IconSparkles size={15} />
+            <span>Explora Oportunidades</span>
           </div>
           <h2 className="section-title">
-            Encuentra la Oportunidad que Impulsará tu Futuro
+            Oportunidades pensadas para tu futuro
           </h2>
           <p className="section-subtitle">
-            Explora becas, talleres, concursos, intercambios y fondos para jóvenes de Loreto. 
-            Utiliza el buscador y los filtros para encontrar la opción perfecta para tu edad y perfil.
+            Filtra por categoría, edad, ubicación o modalidad y guarda tus favoritas.
           </p>
+
+          {/* Aviso de fuentes oficiales + ejemplos demo */}
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            marginTop: '1rem',
+            padding: '0.45rem 1rem',
+            borderRadius: 'var(--radius-full)',
+            background: 'var(--c-emerald-soft)',
+            border: '1px solid rgba(4, 120, 87, 0.25)',
+            color: 'var(--c-emerald-dark)',
+            fontSize: '0.8rem',
+            fontWeight: 600
+          }}>
+            <IconInfo size={15} className="text-emerald" />
+            <span>Incluye convocatorias oficiales del Perú (PRONABEC, CONCYTEC, ProInnóvate, Embajada EE.UU.) y ejemplos demo</span>
+          </div>
         </div>
 
-        {/* Caja de Búsqueda y Filtros Interactivos */}
-        <div style={{
-          background: '#FFFFFF',
-          borderRadius: 'var(--radius-lg)',
-          padding: '2rem',
-          boxShadow: 'var(--shadow-md)',
-          border: '1.5px solid var(--c-border-light)',
-          marginBottom: '2.5rem'
-        }}>
-          {/* Fila 1: Input de Búsqueda Principal */}
-          <div style={{ position: 'relative', marginBottom: '1.5rem' }}>
-            <div style={{
-              position: 'absolute',
-              left: '1.25rem',
-              top: '50%',
-              transform: 'translateY(-50%)',
-              color: 'var(--c-bright-blue)',
-              pointerEvents: 'none'
-            }}>
-              <IconSearch size={22} />
+        {/* Buscador y Filtros sin recargar página */}
+        <div className="filters-bar">
+          <div className="filters-grid">
+            <div className="filter-input-wrap">
+              <span className="filter-input-icon">
+                <IconSearch size={16} />
+              </span>
+              <input
+                type="text"
+                className="filter-input"
+                value={searchTerm}
+                onChange={(e) => onSearchChange(e.target.value)}
+                placeholder="Buscar por nombre o palabra clave..."
+                aria-label="Buscar oportunidades por nombre o palabra clave"
+              />
             </div>
 
-            <input
-              type="text"
-              value={activeSearchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Escribe el nombre de la beca, tema, institución o palabra clave (ej. Robótica, STEM, Selva, Nauta)..."
-              style={{
-                width: '100%',
-                padding: '1.1rem 3.5rem 1.1rem 3.5rem',
-                borderRadius: 'var(--radius-md)',
-                border: '2px solid #E2E8F0',
-                background: '#F8FAFC',
-                color: 'var(--c-dark-blue)',
-                fontSize: '1.05rem',
-                outline: 'none',
-                transition: 'border-color var(--trans-fast)'
-              }}
-              onFocus={(e) => e.target.style.borderColor = 'var(--c-bright-blue)'}
-              onBlur={(e) => e.target.style.borderColor = '#E2E8F0'}
-            />
+            <select
+              className="filter-select"
+              value={selectedCategory}
+              onChange={(e) => onCategoryChange(e.target.value)}
+              aria-label="Filtrar por categoría"
+            >
+              <option value="Todas">Categoría: Todas</option>
+              {categories.map((cat) => (
+                <option key={cat.id} value={cat.name}>{cat.name}</option>
+              ))}
+            </select>
 
-            {activeSearchTerm && (
-              <button
-                onClick={() => setSearchTerm('')}
-                style={{
-                  position: 'absolute',
-                  right: '1.25rem',
-                  top: '50%',
-                  transform: 'translateY(-50%)',
-                  color: 'var(--text-secondary)',
-                  padding: 4
-                }}
-                title="Limpiar búsqueda"
-              >
-                <IconX size={20} />
-              </button>
-            )}
-          </div>
+            <select
+              className="filter-select"
+              value={activeAge}
+              onChange={(e) => setAge(e.target.value)}
+              aria-label="Filtrar por edad"
+            >
+              {ageOptions.map((age) => (
+                <option key={age} value={age}>
+                  {age === 'Todas' ? 'Edad: Todas' : age}
+                </option>
+              ))}
+            </select>
 
-          {/* Fila 2: Cuadrícula de Selectores de Filtro */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-            gap: '1rem',
-            marginBottom: '1.5rem'
-          }}>
-            {/* Filtro: Categoría */}
-            <div>
-              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--c-dark-blue)', marginBottom: '0.4rem', textTransform: 'uppercase' }}>
-                Categoría
-              </label>
-              <select
-                value={selectedCategory}
-                onChange={(e) => onCategoryChange(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '0.65rem 0.9rem',
-                  borderRadius: 'var(--radius-sm)',
-                  border: '1px solid #CBD5E1',
-                  background: '#FFFFFF',
-                  color: 'var(--c-dark-blue)',
-                  fontWeight: 500
-                }}
-              >
-                <option value="Todas">Todas las categorías</option>
-                {CATEGORIES_DATA.map((cat) => (
-                  <option key={cat.id} value={cat.name}>{cat.name}</option>
-                ))}
-              </select>
-            </div>
+            <select
+              className="filter-select"
+              value={selectedProgramType}
+              onChange={(e) => setSelectedProgramType(e.target.value)}
+              aria-label="Filtrar por tipo de programa o beca"
+            >
+              {programTypeOptions.map((pt) => (
+                <option key={pt} value={pt}>
+                  {pt === 'Todos' ? 'Tipo de programa: Todos' : pt}
+                </option>
+              ))}
+            </select>
 
-            {/* Filtro: Alcance */}
-            <div>
-              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--c-dark-blue)', marginBottom: '0.4rem', textTransform: 'uppercase' }}>
-                Alcance Geográfico
-              </label>
-              <select
-                value={activeScope}
-                onChange={(e) => setSelectedScope(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '0.65rem 0.9rem',
-                  borderRadius: 'var(--radius-sm)',
-                  border: '1px solid #CBD5E1',
-                  background: '#FFFFFF',
-                  color: 'var(--c-dark-blue)',
-                  fontWeight: 500
-                }}
-              >
-                <option value="Todos">Todos los alcances</option>
-                <option value="Loreto">Regional (Loreto)</option>
-                <option value="Perú">Nacional (Perú)</option>
-                <option value="Internacional">Internacional (Mundial)</option>
-              </select>
-            </div>
+            <select
+              className="filter-select"
+              value={activeLocation}
+              onChange={(e) => setLocation(e.target.value)}
+              aria-label="Filtrar por país o ubicación"
+            >
+              {locationOptions.map((loc) => (
+                <option key={loc} value={loc}>
+                  {loc === 'Todas' ? 'País / Ubicación: Todos' : loc}
+                </option>
+              ))}
+            </select>
 
-            {/* Filtro: Edad recomendada */}
-            <div>
-              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--c-dark-blue)', marginBottom: '0.4rem', textTransform: 'uppercase' }}>
-                Edad Recomendada
-              </label>
-              <select
-                value={selectedAge}
-                onChange={(e) => setSelectedAge(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '0.65rem 0.9rem',
-                  borderRadius: 'var(--radius-sm)',
-                  border: '1px solid #CBD5E1',
-                  background: '#FFFFFF',
-                  color: 'var(--c-dark-blue)',
-                  fontWeight: 500
-                }}
-              >
-                <option value="Todas">Cualquier edad</option>
-                <option value="12 a 14 años">12 a 14 años (Secundaria temprana)</option>
-                <option value="15 a 17 años">15 a 17 años (Secundaria / Vocación)</option>
-                <option value="18 años a más">18 años a más (Superior / Jóvenes)</option>
-              </select>
-            </div>
+            <select
+              className="filter-select"
+              value={selectedModality}
+              onChange={(e) => setSelectedModality(e.target.value)}
+              aria-label="Filtrar por modalidad"
+            >
+              <option value="Todas">Modalidad: Todas</option>
+              <option value="Presencial">Presencial</option>
+              <option value="Virtual">Virtual</option>
+              <option value="Híbrida">Híbrida</option>
+            </select>
 
-            {/* Filtro: Modalidad */}
-            <div>
-              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--c-dark-blue)', marginBottom: '0.4rem', textTransform: 'uppercase' }}>
-                Modalidad
-              </label>
-              <select
-                value={selectedModality}
-                onChange={(e) => setSelectedModality(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '0.65rem 0.9rem',
-                  borderRadius: 'var(--radius-sm)',
-                  border: '1px solid #CBD5E1',
-                  background: '#FFFFFF',
-                  color: 'var(--c-dark-blue)',
-                  fontWeight: 500
-                }}
-              >
-                <option value="Todas">Todas las modalidades</option>
-                <option value="Presencial">Presencial</option>
-                <option value="Virtual">100% Virtual</option>
-                <option value="Híbrida">Híbrida</option>
-              </select>
-            </div>
-
-            {/* Filtro: Tipo de Programa */}
-            <div>
-              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--c-dark-blue)', marginBottom: '0.4rem', textTransform: 'uppercase' }}>
-                Tipo de Programa
-              </label>
-              <select
-                value={selectedProgramType}
-                onChange={(e) => setSelectedProgramType(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '0.65rem 0.9rem',
-                  borderRadius: 'var(--radius-sm)',
-                  border: '1px solid #CBD5E1',
-                  background: '#FFFFFF',
-                  color: 'var(--c-dark-blue)',
-                  fontWeight: 500
-                }}
-              >
-                <option value="Todos">Todos los tipos</option>
-                <option value="Beca completa / parcial">Beca completa / parcial</option>
-                <option value="Taller / Bootcamp">Taller / Bootcamp</option>
-                <option value="Concurso / Hackathon">Concurso / Hackathon</option>
-                <option value="Incubadora / Fondo Semilla">Incubadora / Fondo Semilla</option>
-                <option value="Pasantía / Intercambio">Pasantía / Intercambio</option>
-                <option value="Voluntariado / Liderazgo">Voluntariado / Liderazgo</option>
-              </select>
-            </div>
-          </div>
-
-          {/* Fila 3: Botón de visibilidad mujeres y reset */}
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '1rem',
-            paddingTop: '1rem',
-            borderTop: '1px solid #E2E8F0'
-          }}>
-            {/* Toggle de Enfoque Femenino */}
             <button
-              onClick={() => setWomenFocusOnly(!womenFocusOnly)}
+              type="button"
+              onClick={handleClearFilters}
+              disabled={!hasActiveFilters}
+              className="btn btn-outline"
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.6rem',
-                padding: '0.5rem 1rem',
-                borderRadius: 'var(--radius-full)',
-                background: womenFocusOnly ? 'rgba(157, 78, 221, 0.15)' : '#F1F5F9',
-                border: womenFocusOnly ? '1.5px solid #9D4EDD' : '1px solid #CBD5E1',
-                color: womenFocusOnly ? '#7B2CBF' : 'var(--text-secondary)',
-                fontWeight: 600,
-                fontSize: '0.875rem',
-                transition: 'all var(--trans-fast)'
+                padding: '0.58rem 1rem',
+                fontSize: '0.84rem',
+                opacity: hasActiveFilters ? 1 : 0.55,
+                cursor: hasActiveFilters ? 'pointer' : 'default'
               }}
             >
-              <IconAward size={18} />
-              <span>Convocatorias con Enfoque Mujeres en STEM & Liderazgo</span>
-              {womenFocusOnly && <span style={{ color: '#7B2CBF', fontWeight: 800 }}>✓</span>}
+              <IconRefresh size={15} />
+              <span>Limpiar</span>
             </button>
+          </div>
 
-            {/* Contador y Reset */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-              <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
-                Mostrando <strong>{filteredOpportunities.length}</strong> de {OPPORTUNITIES_DATA.length} convocatorias
-              </span>
-
-              {hasActiveFilters && (
-                <button
-                  onClick={handleResetFilters}
-                  style={{
-                    color: 'var(--c-bright-blue)',
-                    fontSize: '0.875rem',
-                    fontWeight: 600,
-                    textDecoration: 'underline'
-                  }}
-                >
-                  Restablecer filtros
-                </button>
-              )}
-            </div>
+          {/* Chips rápidos interactivos */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '0.9rem', paddingTop: '0.85rem', borderTop: '1px solid var(--c-border)', alignItems: 'center' }}>
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', marginRight: '0.25rem' }}>
+              Accesos rápidos:
+            </span>
+            <button
+              type="button"
+              onClick={() => setFeaturedOnly((v) => !v)}
+              className={`btn ${featuredOnly ? 'btn-gold' : 'btn-outline'}`}
+              style={{ padding: '0.32rem 0.8rem', fontSize: '0.78rem' }}
+            >
+              ⭐ Destacadas
+            </button>
+            {['Loreto', 'Perú', 'Internacional'].map((loc) => (
+              <button
+                key={loc}
+                type="button"
+                onClick={() => setLocation(activeLocation === loc ? 'Todas' : loc)}
+                className={`btn ${activeLocation === loc ? 'btn-primary' : 'btn-outline'}`}
+                style={{ padding: '0.32rem 0.8rem', fontSize: '0.78rem' }}
+              >
+                {loc}
+              </button>
+            ))}
+            <span style={{ marginLeft: 'auto', fontSize: '0.8rem', fontWeight: 700, color: 'var(--c-emerald)' }}>
+              {filteredOpportunities.length} {filteredOpportunities.length === 1 ? 'resultado' : 'resultados'}
+            </span>
           </div>
         </div>
 
-        {/* Mensaje Informativo / Disclaimer sobre convocatorias demostrativas */}
-        <div style={{
-          background: 'rgba(23, 105, 255, 0.08)',
-          border: '1px solid rgba(23, 105, 255, 0.25)',
-          borderRadius: 'var(--radius-md)',
-          padding: '0.9rem 1.25rem',
-          marginBottom: '2rem',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.75rem',
-          fontSize: '0.875rem',
-          color: 'var(--c-navy)'
-        }}>
-          <span style={{ fontWeight: 700, color: 'var(--c-bright-blue)' }}>ℹ Aviso Demostrativo:</span>
-          <span>
-            Las convocatorias presentadas a continuación son ejemplos estructurados con propósitos educativos y de orientación vocacional en la plataforma de prototipo NEXORA.
-          </span>
-        </div>
-
-        {/* Grilla de Oportunidades */}
-        {filteredOpportunities.length > 0 ? (
+        {/* Grilla de tarjetas */}
+        {filteredOpportunities.length === 0 ? (
           <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-            gap: '1.75rem'
+            background: 'var(--c-white)',
+            border: '1px dashed var(--c-border-strong)',
+            borderRadius: 'var(--radius-lg)',
+            padding: '3rem 1.5rem',
+            textAlign: 'center'
           }}>
+            <h3 style={{ marginBottom: '0.5rem' }}>No encontramos oportunidades con esos filtros</h3>
+            <p style={{ color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
+              Prueba limpiando los filtros o usando otra palabra clave.
+            </p>
+            <button onClick={handleClearFilters} className="btn btn-primary">
+              Limpiar filtros
+            </button>
+          </div>
+        ) : (
+          <div className="opp-cards-grid">
             {filteredOpportunities.map((opp) => {
+              const catStyle = categoryStyleMap[opp.category] || {
+                bgColor: 'var(--p-mint-bg)',
+                blobColor: 'var(--p-mint-blob)',
+                textColor: 'var(--p-mint-text)'
+              };
               const isFav = favorites.includes(opp.id);
 
               return (
-                <div
-                  key={opp.id}
-                  style={{
-                    background: '#FFFFFF',
-                    borderRadius: 'var(--radius-lg)',
-                    border: '1.5px solid var(--c-border-light)',
-                    boxShadow: 'var(--shadow-sm)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    overflow: 'hidden',
-                    transition: 'all var(--trans-base)',
-                    position: 'relative'
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.transform = 'translateY(-5px)';
-                    e.currentTarget.style.boxShadow = 'var(--shadow-md)';
-                    e.currentTarget.style.borderColor = 'rgba(23, 105, 255, 0.4)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.transform = 'translateY(0)';
-                    e.currentTarget.style.boxShadow = 'var(--shadow-sm)';
-                    e.currentTarget.style.borderColor = 'var(--c-border-light)';
-                  }}
-                >
-                  {/* Barra de Etiquetas Superiores */}
-                  <div style={{
-                    padding: '1.25rem 1.5rem 0.5rem 1.5rem',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '0.5rem'
-                  }}>
-                    <span style={{
-                      background: 'rgba(23, 105, 255, 0.1)',
-                      color: 'var(--c-bright-blue)',
-                      padding: '0.3rem 0.75rem',
-                      borderRadius: 'var(--radius-full)',
-                      fontSize: '0.75rem',
-                      fontWeight: 700,
-                      textTransform: 'uppercase'
-                    }}>
-                      {opp.category}
-                    </span>
-
-                    {/* Botón Favorito */}
-                    <button
-                      onClick={() => onToggleFavorite(opp.id)}
-                      style={{
-                        width: 36,
-                        height: 36,
-                        borderRadius: '50%',
-                        background: isFav ? 'rgba(23, 105, 255, 0.15)' : '#F1F5F9',
-                        color: isFav ? 'var(--c-bright-blue)' : 'var(--text-secondary)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        transition: 'all var(--trans-fast)'
-                      }}
-                      title={isFav ? "Quitar de guardados" : "Guardar en favoritos"}
-                    >
-                      <IconHeart size={18} fill={isFav} />
-                    </button>
-                  </div>
-
-                  {/* Cuerpo Principal de la Tarjeta */}
-                  <div style={{ padding: '0.5rem 1.5rem 1.5rem 1.5rem', display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
-                    {/* Título */}
-                    <h3 style={{
-                      fontSize: '1.2rem',
-                      lineHeight: 1.35,
-                      color: 'var(--c-dark-blue)',
-                      marginBottom: '0.5rem',
-                      fontWeight: 700
-                    }}>
-                      {opp.title}
-                    </h3>
-
-                    {/* Institución organizadora */}
-                    <p style={{
-                      fontSize: '0.825rem',
-                      color: 'var(--text-secondary)',
-                      fontWeight: 600,
-                      marginBottom: '0.9rem'
-                    }}>
-                      🏛️ {opp.institution}
-                    </p>
-
-                    {/* Descripción breve */}
-                    <p style={{
-                      fontSize: '0.925rem',
-                      color: 'var(--text-secondary)',
-                      lineHeight: 1.55,
-                      marginBottom: '1.25rem',
-                      flexGrow: 1
-                    }}>
-                      {opp.description}
-                    </p>
-
-                    {/* Metadatos en formato píldora */}
-                    <div style={{
-                      display: 'flex',
-                      flexWrap: 'wrap',
-                      gap: '0.5rem',
-                      marginBottom: '1.25rem'
-                    }}>
-                      {/* Alcance */}
-                      <span style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.35rem',
-                        fontSize: '0.78rem',
-                        background: '#F1F5F9',
-                        padding: '0.25rem 0.65rem',
-                        borderRadius: 'var(--radius-sm)',
-                        color: 'var(--c-navy)',
-                        fontWeight: 600
-                      }}>
-                        <IconMapPin size={14} />
-                        {opp.scopeDetail}
+                <article key={opp.id} className="opp-card">
+                  {/* Lado izquierdo: información esencial */}
+                  <div className="opp-card-content">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
+                      <span
+                        className="opp-cat-pill"
+                        style={{ background: catStyle.bgColor, color: catStyle.textColor }}
+                      >
+                        {opp.category}
                       </span>
-
-                      {/* Modalidad */}
                       <span style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.35rem',
-                        fontSize: '0.78rem',
-                        background: '#F1F5F9',
-                        padding: '0.25rem 0.65rem',
-                        borderRadius: 'var(--radius-sm)',
-                        color: 'var(--c-navy)',
-                        fontWeight: 600
+                        fontSize: '0.66rem',
+                        fontWeight: 700,
+                        padding: '0.2rem 0.5rem',
+                        borderRadius: 'var(--radius-full)',
+                        background: opp.isDemo ? 'var(--c-gold-soft)' : 'var(--c-emerald-soft)',
+                        color: opp.isDemo ? 'var(--c-gold-dark)' : 'var(--c-emerald-dark)'
                       }}>
-                        🖥️ {opp.modality}
+                        {opp.isDemo ? 'Demo' : 'Oficial'}
                       </span>
-
-                      {/* Edad */}
-                      <span style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.35rem',
-                        fontSize: '0.78rem',
-                        background: '#F1F5F9',
-                        padding: '0.25rem 0.65rem',
-                        borderRadius: 'var(--radius-sm)',
-                        color: 'var(--c-navy)',
-                        fontWeight: 600
-                      }}>
-                        👥 {opp.ageGroup}
-                      </span>
-
-                      {/* Badge Mujeres STEM si aplica */}
-                      {opp.womenFocus && (
-                        <span style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '0.35rem',
-                          fontSize: '0.78rem',
-                          background: 'rgba(157, 78, 221, 0.12)',
-                          color: '#7B2CBF',
-                          padding: '0.25rem 0.65rem',
-                          borderRadius: 'var(--radius-sm)',
-                          fontWeight: 700
-                        }}>
-                          <IconAward size={14} />
-                          Enfoque Mujeres
-                        </span>
-                      )}
                     </div>
 
-                    {/* Resumen de Requisito clave */}
-                    <div style={{
-                      background: '#F8FAFC',
-                      borderRadius: 'var(--radius-sm)',
-                      padding: '0.75rem',
-                      marginBottom: '1.25rem',
-                      borderLeft: '3px solid var(--c-bright-blue)'
-                    }}>
-                      <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--c-dark-blue)', textTransform: 'uppercase', marginBottom: '0.25rem' }}>
-                        Requisito Clave:
+                    <h3 className="opp-card-title">{opp.title}</h3>
+                    <p className="opp-card-desc">{opp.shortDescription}</p>
+
+                    <div className="opp-card-meta">
+                      <div className="opp-meta-item" title="Edad requerida">
+                        <IconUsers size={13} className="text-emerald" />
+                        <span>{opp.ageGroup}</span>
                       </div>
-                      <div style={{ fontSize: '0.825rem', color: 'var(--text-secondary)' }}>
-                        ✓ {opp.requirements[0]}
+                      <div className="opp-meta-item" title="Ubicación">
+                        <IconMapPin size={13} className="text-emerald" />
+                        <span>{opp.location}</span>
+                      </div>
+                      <div className="opp-meta-item" title="Modalidad">
+                        <IconMonitor size={13} className="text-emerald" />
+                        <span>{opp.modality}</span>
+                      </div>
+                      <div className="opp-meta-item" title="Fecha límite">
+                        <IconCalendar size={13} className="text-emerald" />
+                        <span>{opp.deadline}</span>
                       </div>
                     </div>
 
-                    {/* Fecha Límite */}
-                    <div style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.5rem',
-                      fontSize: '0.825rem',
-                      color: '#E65100',
-                      fontWeight: 600,
-                      marginBottom: '1.25rem'
-                    }}>
-                      <IconCalendar size={16} />
-                      <span>Postulaciones hasta: <strong>{opp.deadline}</strong></span>
-                    </div>
-
-                    {/* Botones de Acción */}
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '0.75rem' }}>
+                    <div className="opp-card-actions">
                       <button
                         onClick={() => onOpenDetails(opp)}
-                        className="btn btn-primary"
-                        style={{ padding: '0.7rem 1rem', fontSize: '0.875rem', justifyContent: 'center' }}
+                        className="opp-ver-mas-btn"
                       >
-                        Ver Detalles Completos
+                        <span>Ver más</span>
+                        <IconChevronRight size={14} />
                       </button>
 
-                      <a
-                        href={opp.officialLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-outline-dark"
-                        style={{ padding: '0.7rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-                        title="Enlace oficial demostrativo"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          onOpenDetails(opp);
-                        }}
+                      <button
+                        onClick={() => onToggleFavorite(opp.id)}
+                        className={`opp-fav-btn ${isFav ? 'active' : ''}`}
+                        aria-label={isFav ? 'Quitar de favoritos' : 'Guardar en favoritos'}
+                        title={isFav ? 'Quitar de favoritos' : 'Guardar en favoritos'}
                       >
-                        <IconExternalLink size={18} />
-                      </a>
+                        <IconHeart size={16} fill={isFav} />
+                      </button>
                     </div>
                   </div>
-                </div>
+
+                  {/* Lado derecho: forma orgánica pastel + imagen/ilustración */}
+                  <div className="opp-card-visual">
+                    <div
+                      className="opp-card-blob"
+                      style={{ background: catStyle.blobColor }}
+                    />
+                    <div className="opp-card-img-wrap">
+                      <OpportunityIllustration
+                        type={opp.illustrationKey}
+                        title={opp.title}
+                        imageUrl={opp.imageUrl}
+                      />
+                    </div>
+                  </div>
+                </article>
               );
             })}
-          </div>
-        ) : (
-          /* Estado Vacío cuando ningún resultado coincide */
-          <div style={{
-            background: '#FFFFFF',
-            borderRadius: 'var(--radius-lg)',
-            padding: '4rem 2rem',
-            textAlign: 'center',
-            border: '2px dashed #CBD5E1',
-            maxWidth: 600,
-            margin: '0 auto'
-          }}>
-            <div style={{
-              width: 64,
-              height: 64,
-              borderRadius: '50%',
-              background: '#F1F5F9',
-              color: 'var(--text-secondary)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              margin: '0 auto 1.5rem auto'
-            }}>
-              <IconSearch size={32} />
-            </div>
-
-            <h3 style={{ fontSize: '1.35rem', color: 'var(--c-dark-blue)', marginBottom: '0.75rem' }}>
-              No se encontraron oportunidades con los filtros seleccionados
-            </h3>
-
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', marginBottom: '1.5rem' }}>
-              Prueba cambiando la palabra de búsqueda, seleccionando otra categoría o limpiando los filtros para ver todas las convocatorias.
-            </p>
-
-            <button
-              onClick={handleResetFilters}
-              className="btn btn-primary"
-            >
-              Restablecer todos los filtros
-            </button>
           </div>
         )}
       </div>

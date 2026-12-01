@@ -1,397 +1,267 @@
-// Dataset de oportunidades para NEXORA
-// Todas las convocatorias son demostrativas y están diseñadas para prototipar la experiencia de usuario.
+// Catálogo de oportunidades de NEXORA
+// Combina programas reales verificados del Perú y el mundo (PRONABEC, CONCYTEC, ProInnóvate, Embajada EE.UU.)
+// junto con convocatorias modelo de demostración para la región Loreto.
 
 export const OPPORTUNITIES_DATA = [
   {
-    id: "opp-01",
-    title: "Beca Semillero Amazónico STEM",
-    description: "Programa de mentoría, formación intensiva y estipendio económico para escolares mujeres interesadas en biotecnología, desarrollo de software y conservación ambiental.",
+    id: "real-beca18",
+    isDemo: false,
+    featured: true,
+    title: "Beca 18 — PRONABEC (Beca Integral Nacional)",
+    shortDescription: "Beca 100% cubierta para estudiar una carrera universitaria o técnica en instituciones licenciadas del Perú.",
+    description: "Programa insignia del Estado peruano administrado por PRONABEC (MINEDU) para jóvenes de alto rendimiento académico y escasos recursos económicos o en situación de vulnerabilidad. Incluye modalidades especiales para Comunidades Nativas Amazónicas (CNA), EIB y Huallaga.",
     category: "Becas y educación",
-    scope: "Loreto",
-    scopeDetail: "Iquitos y Maynas (Loreto)",
-    institution: "Iniciativa Educativa por el Futuro Amazónico",
-    requirements: [
-      "Estar cursando 3°, 4° o 5° de secundaria en Loreto",
-      "Interés comprobado en ciencias, tecnología o medio ambiente",
-      "Compromiso de 4 horas semanales para talleres virtuales y de laboratorio",
-      "Carta breve de motivación sobre su proyecto o vocación"
-    ],
-    benefits: [
-      "Beca económica integral para materiales y conectividad",
-      "Mentoría personalizada 1 a 1 con científicas amazónicas e internacionales",
-      "Visita guiada a centros de investigación biológica de la Amazonía",
-      "Certificación oficial de participación de alto impacto"
-    ],
-    deadline: "28 de Mayo de 2026",
-    modality: "Híbrida",
-    ageGroup: "15 a 17 años",
-    programType: "Beca completa / parcial",
-    tags: ["Mujeres en STEM", "Biotecnología", "Mentoría", "Secundaria"],
-    featured: true,
-    womenFocus: true,
-    officialLink: "https://ejemplo.nexora.pe/becas/semillero-amazonico",
-    applicationSteps: [
-      "Completar el formulario de postulación en línea con datos personales y escolares.",
-      "Redactar una carta breve (máximo 400 palabras) sobre qué problema de su comunidad le gustaría resolver.",
-      "Adjuntar constancia simple de matrícula escolar.",
-      "Entrevista virtual breve de motivación con el comité seleccionador."
-    ]
-  },
-  {
-    id: "opp-02",
-    title: "Bootcamp Juvenil de Inteligencia Artificial y Datos",
-    description: "Entrenamiento práctico en Python, lógica de algoritmos y herramientas de IA aplicada a la preservación de la selva y el ecoturismo sostenible.",
-    category: "Tecnología y ciencia",
-    scope: "Perú",
-    scopeDetail: "Nacional (Perú)",
-    institution: "Alianza Nacional de Jóvenes Programadores",
-    requirements: [
-      "Tener entre 15 y 18 años de edad",
-      "No se requiere experiencia previa en programación; nivel básico de manejo de computadora",
-      "Disponibilidad de 6 horas semanales durante 8 semanas"
-    ],
-    benefits: [
-      "Acceso gratuito a servidores de cómputo en la nube y licencias educativas",
-      "Construcción de un portafolio de proyectos reales",
-      "Conexión con comunidades tecnológicas y empresas innovadoras de Lima y regiones"
-    ],
-    deadline: "15 de Junio de 2026",
-    modality: "Virtual",
-    ageGroup: "15 a 17 años",
-    programType: "Taller / Bootcamp",
-    tags: ["Inteligencia Artificial", "Python", "Tecnología", "Gratuito"],
-    featured: true,
-    womenFocus: false,
-    officialLink: "https://ejemplo.nexora.pe/bootcamps/ia-juvenil",
-    applicationSteps: [
-      "Registro individual mediante formulario web.",
-      "Realización de un test lógico-creativo breve (no requiere saber código).",
-      "Sesión introductoria de bienvenida y asignación de grupo de trabajo."
-    ]
-  },
-  {
-    id: "opp-03",
-    title: "Fondo Semilla: Bio-Emprendimientos Jóvenes de la Selva",
-    description: "Capital semilla no reembolsable y acompañamiento empresarial para jóvenes que lideren emprendimientos basados en frutos amazónicos, artesanía sostenible o reciclaje.",
-    category: "Emprendimiento",
-    scope: "Loreto",
-    scopeDetail: "Toda la región Loreto (8 provincias)",
-    institution: "Red de Emprendedores y Desarrollo Sostenible",
-    requirements: [
-      "Jóvenes de 18 a 29 años residentes en cualquier provincia de Loreto",
-      "Proyecto en fase de idea validada o prototipo inicial",
-      "Equipos mixtos o liderados preferentemente por jóvenes mujeres"
-    ],
-    benefits: [
-      "Hasta S/ 12,000 en capital semilla no reembolsable por equipo",
-      "3 meses de asesoría en finanzas, marketing digital y formalización",
-      "Oportunidad de presentar el proyecto ante inversionistas de impacto social"
-    ],
-    deadline: "10 de Julio de 2026",
+    programType: "Beca de Pregrado",
+    ageGroup: "15–17 años",
+    location: "Perú",
     modality: "Presencial",
-    ageGroup: "18 años a más",
-    programType: "Incubadora / Fondo Semilla",
-    tags: ["Emprendimiento", "Bioeconomía", "Capital Semilla", "Loreto"],
-    featured: true,
-    womenFocus: true,
-    officialLink: "https://ejemplo.nexora.pe/fondos/bio-emprendimiento",
-    applicationSteps: [
-      "Presentar el resumen ejecutivo de la idea de negocio o prototipo.",
-      "Subir un video explicativo de 2 minutos sobre el impacto socioambiental.",
-      "Evaluación del comité técnico y preselección de finalistas.",
-      "Pitch presencial en Iquitos ante jurado de impacto regional."
-    ]
-  },
-  {
-    id: "opp-04",
-    title: "Intercambio Juvenil 'Voces del Agua y la Amazonía'",
-    description: "Pasantía de liderazgo intercultural de dos semanas en Costa Rica para jóvenes líderes defensores de los recursos hídricos y el diálogo intergeneracional.",
-    category: "Intercambios y experiencias internacionales",
-    scope: "Internacional",
-    scopeDetail: "Costa Rica / San José y Reserva Biológica",
-    institution: "Fundación Panamericana por la Educación Verde",
-    requirements: [
-      "Edad entre 16 y 20 años",
-      "Participación activa en grupos escolares, juveniles, parroquiales o comunitarios",
-      "Pasaporte vigente o en trámite (con apoyo para la gestión)",
-      "Autorización notarial de padres o tutores para menores de edad"
-    ],
+    deadline: "Según cronograma anual PRONABEC",
+    institution: "PRONABEC — Ministerio de Educación del Perú",
+    illustrationKey: "scholarship",
+    imageUrl: "",
     benefits: [
-      "100% cubierto: pasajes aéreos internacionales, seguro de viaje, hospedaje y alimentación",
-      "Talleres de diplomacia juvenil, gestión comunitaria del agua y liderazgo",
-      "Red internacional de más de 300 exalumnos líderes en Latinoamérica"
+      "Cobertura total de matrícula, pensiones, examen de admisión y titulación",
+      "Subvención mensual para alimentación, alojamiento y movilidad local/interprovincial",
+      "Entrega de laptop o equipo de cómputo y materiales de estudio",
+      "Modalidades focalizadas: Ordinaria, Comunidad Nativa Amazónica (CNA) y EIB"
     ],
-    deadline: "5 de Agosto de 2026",
-    modality: "Presencial",
-    ageGroup: "15 a 17 años",
-    programType: "Pasantía / Intercambio",
-    tags: ["Internacional", "Todo Pagado", "Liderazgo", "Medio Ambiente"],
-    featured: true,
-    womenFocus: false,
-    officialLink: "https://ejemplo.nexora.pe/intercambios/voces-del-agua",
-    applicationSteps: [
-      "Completar perfil personal y enviar ensayo sobre liderazgo comunitario.",
-      "Dos cartas de recomendación (profesor/a o líder comunitario).",
-      "Entrevista grupal de liderazgo y resolución de dilemas éticos.",
-      "Talleres de preparación previa al viaje."
-    ]
-  },
-  {
-    id: "opp-05",
-    title: "Olimpiada Escolar de Robótica y Ciencias del Río",
-    description: "Concurso para adolescentes donde diseñan soluciones robóticas de bajo costo para monitorear la calidad del agua y el transporte fluvial seguro.",
-    category: "Concursos",
-    scope: "Loreto",
-    scopeDetail: "Iquitos, Nauta y Requena",
-    institution: "Club Científico Escolar del Oriente",
     requirements: [
-      "Equipos de 2 a 4 estudiantes de entre 12 y 15 años acompañados por un docente asesor",
-      "Uso de materiales reciclados y componentes de hardware libre (Arduino/Microbit)",
-      "Inscripción institucional a través del colegio o club comunitario"
+      "Tener nacionalidad peruana y estar cursando o haber culminado secundaria",
+      "Acreditar alto rendimiento académico (tercio o medio superior según modalidad)",
+      "Menor de 22 años en modalidad Ordinaria (sin límite de edad en CNA, EIB y Repared)",
+      "Ingresar a una universidad o instituto elegible por PRONABEC"
     ],
-    benefits: [
-      "Kits de robótica y sensores gratuitos para los 20 mejores equipos preinscritos",
-      "Premios en laptops, tablets y financiamiento para el laboratorio del colegio",
-      "Pase directo a la feria nacional de ciencias en Lima"
+    documents: [
+      "DNI vigente",
+      "Certificado de estudios secundarios / SIAGIE",
+      "Constancia de ingreso a IES elegible (etapa de selección)",
+      "Acreditación socioeconómica SISFOH o constancia de comunidad amazónica"
     ],
-    deadline: "20 de Septiembre de 2026",
-    modality: "Presencial",
-    ageGroup: "12 a 14 años",
-    programType: "Concurso / Hackathon",
-    tags: ["Robótica", "Escolares", "Ciencia", "12-14 Años"],
-    featured: false,
-    womenFocus: false,
-    officialLink: "https://ejemplo.nexora.pe/concursos/robotica-del-rio",
-    applicationSteps: [
-      "Inscripción del equipo por parte del tutor o docente.",
-      "Entrega del diseño inicial en PDF con boceto y descripción del sensor.",
-      "Feria de exhibición práctica en Iquitos."
-    ]
+    officialLink: "https://www.gob.pe/pronabec"
   },
   {
-    id: "opp-06",
-    title: "Academia de Mujeres Líderes Comunitarias",
-    description: "Programa de formación en oratoria, gestión de proyectos sociales, negociación y derechos de las juventudes para lideresas adolescentes de Loreto.",
+    id: "real-youth-ambassadors",
+    isDemo: false,
+    featured: true,
+    title: "Youth Ambassadors (Jóvenes Embajadores EE.UU.)",
+    shortDescription: "Intercambio 100% financiado en Estados Unidos para escolares líderes de secundaria comprometidos con su comunidad.",
+    description: "Iniciativa del Departamento de Estado de los Estados Unidos impulsada en el Perú por su Embajada junto a World Learning. Combina un intercambio intensivo de 2 a 3 semanas en EE.UU. con la ejecución de un proyecto comunitario en tu región al retornar.",
     category: "Liderazgo",
-    scope: "Loreto",
-    scopeDetail: "Comunidades ribereñas y zonas periurbanas de Loreto",
-    institution: "Colectivo Lideresas por la Igualdad Amazónica",
-    requirements: [
-      "Adolescentes mujeres de 14 a 18 años",
-      "Deseo de generar un impacto positivo en su escuela o barrio",
-      "Compromiso de asistencia a 6 sesiones sabatinas interactivas"
-    ],
-    benefits: [
-      "Material didáctico exclusivo, kit de liderazgo y refrigerios",
-      "Fondo de micro-financiamiento para implementar una iniciativa escolar",
-      "Red de apoyo emocional y mentoría profesional con mujeres profesionales loretanas"
-    ],
-    deadline: "12 de Junio de 2026",
+    programType: "Programa Vocacional",
+    ageGroup: "15–17 años",
+    location: "Internacional",
     modality: "Presencial",
-    ageGroup: "15 a 17 años",
-    programType: "Voluntariado / Liderazgo",
-    tags: ["Liderazgo Femenino", "Empoderamiento", "Comunidad", "Oratoria"],
-    featured: true,
-    womenFocus: true,
-    officialLink: "https://ejemplo.nexora.pe/liderazgo/academia-mujeres",
-    applicationSteps: [
-      "Llenado de cuestionario breve de intereses personales.",
-      "Dinámica grupal de integración y selección presencial.",
-      "Ceremonia de bienvenida y juramentación del grupo."
-    ]
+    deadline: "Convocatoria anual (1er trimestre)",
+    institution: "Embajada de EE.UU. en Perú & World Learning",
+    illustrationKey: "vocational",
+    imageUrl: "/images/opp-vocational.jpg",
+    benefits: [
+      "100% financiado: pasajes aéreos internacionales, alojamiento y alimentación",
+      "Estancia cultural con familias anfitrionas en Estados Unidos y seguro médico",
+      "Talleres de liderazgo juvenil, participación ciudadana y proyecto social",
+      "Mentoría de 10 meses para implementar tu iniciativa comunitaria en Loreto"
+    ],
+    requirements: [
+      "Tener entre 15 y 17 años al momento del viaje y ser ciudadano peruano",
+      "Estar cursando 4° de secundaria con buen rendimiento académico",
+      "Demostrar liderazgo activo en actividades escolares o comunitarias",
+      "Nociones comunicativas del idioma inglés"
+    ],
+    documents: [
+      "Formulario oficial en línea",
+      "Ensayos breves de liderazgo y motivación",
+      "Cartas de recomendación escolar/comunitaria",
+      "Autorización de padres o tutores"
+    ],
+    officialLink: "https://pe.usembassy.gov"
   },
   {
-    id: "opp-07",
-    title: "Beca de Pregrado Excelencia Universitaria",
-    description: "Financiamiento total de matrícula, pensiones, estipendio mensual y laptop para egresados de secundaria de Loreto con alto rendimiento en carreras STEM y Humanidades.",
+    id: "real-startup-peru",
+    isDemo: false,
+    featured: true,
+    title: "StartUp Perú — Emprendimientos Innovadores",
+    shortDescription: "Capital semilla no reembolsable de hasta S/ 67,000 de ProInnóvate para startups con prototipo validado.",
+    description: "Concurso nacional de ProInnóvate (Ministerio de la Producción) que cofinancia emprendimientos dinámicos e innovadores con un Producto Mínimo Viable (PMV) ya probado con usuarios reales, ideal para startups amazónicas de bioeconomía o tecnología.",
+    category: "Emprendimiento",
+    programType: "Incubadora / Startup",
+    ageGroup: "18–28 años",
+    location: "Perú",
+    modality: "Híbrida",
+    deadline: "Según bases vigentes en Inngenius",
+    institution: "ProInnóvate — Ministerio de la Producción",
+    illustrationKey: "startup",
+    imageUrl: "/images/opp-startup.jpg",
+    benefits: [
+      "Hasta S/ 67,000 en Recursos No Reembolsables (RNR): S/ 60,000 ejecución + S/ 7,000 incubadora",
+      "Cofinanciamiento estatal de hasta el 70% del valor del proyecto",
+      "Acompañamiento obligatorio con incubadoras y aceleradoras de la red nacional"
+    ],
+    requirements: [
+      "Equipo de 2 a 4 personas mayores de edad con al menos 1 integrante al 100%",
+      "Contar con Producto Mínimo Viable (PMV) con tracción o validación inicial",
+      "Líder emprendedor peruano o residente legal; socios con mínimo 51% de participación"
+    ],
+    documents: [
+      "Postulación en plataforma Inngenius de ProInnóvate",
+      "Video pitch y presentación de modelo de negocio",
+      "DNI o RUC activo (hasta 18 meses de antigüedad para empresas jóvenes)"
+    ],
+    officialLink: "https://startup.proinnovate.gob.pe"
+  },
+  {
+    id: "real-concytec-eureka",
+    isDemo: false,
+    featured: true,
+    title: "Feria Escolar Nacional EUREKA & Clubes de Ciencia",
+    shortDescription: "El mayor certamen escolar de indagación científica y soluciones tecnológicas organizado por MINEDU y CONCYTEC.",
+    description: "Competencia oficial por etapas (Colegio, UGEL, Regional y Nacional en Perú con Ciencia) donde estudiantes de primaria y secundaria presentan investigaciones científicas, soluciones tecnológicas o indagación cualitativa guiados por un docente asesor.",
+    category: "Concursos y experiencias",
+    programType: "Concurso Escolar",
+    ageGroup: "12–14 años",
+    location: "Loreto",
+    modality: "Presencial",
+    deadline: "Calendario escolar anual MINEDU",
+    institution: "MINEDU & CONCYTEC (Red SIGECCYT)",
+    illustrationKey: "contest",
+    imageUrl: "/images/opp-contest.jpg",
+    benefits: [
+      "Representación oficial de Loreto en la etapa nacional «Perú con Ciencia»",
+      "Acreditación ante la Red Nacional de Clubes de Ciencia y Tecnología (SIGECCYT)",
+      "Capacitaciones, campamentos científicos y constancias oficiales"
+    ],
+    requirements: [
+      "Estudiantes matriculados en EBR (primaria o secundaria) de colegios públicos o privados",
+      "Contar con un docente asesor perteneciente a la institución educativa",
+      "Presentar proyecto en indagación científica, solución tecnológica o cualitativa"
+    ],
+    documents: [
+      "Informe del proyecto científico o tecnológico según bases EUREKA",
+      "Cuaderno de campo",
+      "Registro del club en SIGECCYT / Resolución Directoral escolar"
+    ],
+    officialLink: "https://www.gob.pe/concytec"
+  },
+  {
+    id: "real-alianza-pacifico",
+    isDemo: false,
+    featured: false,
+    title: "Beca Alianza del Pacífico — Movilidad Universitaria",
+    shortDescription: "Intercambio presencial de un semestre en Chile, Colombia o México con manutención, pasajes y seguro cubiertos.",
+    description: "Programa de cooperación académica gestionado por PRONABEC en el Perú para que estudiantes universitarios de pregrado realicen una estancia académica en universidades en convenio de Chile, Colombia o México en áreas STEM, medio ambiente y gestión.",
     category: "Becas y educación",
-    scope: "Perú",
-    scopeDetail: "Aplica para universidades licenciadas del Perú",
-    institution: "Alianza Nacional Pro-Talento Regional",
-    requirements: [
-      "Haber culminado la secundaria en los últimos 2 años en colegios de Loreto",
-      "Pertenecer al tercio o quinto superior de egreso",
-      "Condición de vulnerabilidad socioeconómica demostrada",
-      "Haber ingresado a una carrera universitaria o estar en proceso de admisión"
-    ],
-    benefits: [
-      "Cobertura del 100% de costos académicos universitarios durante 5 años",
-      "Manutención mensual para alojamiento, alimentación y transporte",
-      "Clases gratuitas de inglés intensivo y tutoría académica permanente"
-    ],
-    deadline: "18 de Agosto de 2026",
+    programType: "Beca de Pregrado",
+    ageGroup: "18–28 años",
+    location: "Internacional",
     modality: "Presencial",
-    ageGroup: "18 años a más",
-    programType: "Beca completa / parcial",
-    tags: ["Educación Superior", "Beca Integral", "Universidad", "Jóvenes"],
-    featured: true,
-    womenFocus: false,
-    officialLink: "https://ejemplo.nexora.pe/becas/excelencia-universitaria",
-    applicationSteps: [
-      "Crear usuario en la plataforma y cargar certificado oficial de estudios.",
-      "Subir constancia de tercio superior y constancia de ingreso universitario.",
-      "Validación socieconómica documental.",
-      "Publicación de resultados de adjudicación de beca."
-    ]
+    deadline: "Convocatoria anual 1er semestre",
+    institution: "PRONABEC & Alianza del Pacífico",
+    illustrationKey: "scholarship",
+    imageUrl: "",
+    benefits: [
+      "Manutención mensual para alojamiento, alimentación y movilidad local",
+      "Pasajes aéreos internacionales de ida y vuelta en clase económica",
+      "Seguro médico y de accidentes durante toda la estancia académica"
+    ],
+    requirements: [
+      "Ser estudiante regular peruano en universidad elegible (tercio superior)",
+      "Contar con carta de aceptación definitiva de la universidad de destino",
+      "Autorización de convalidación de créditos por la universidad de origen"
+    ],
+    documents: [
+      "Carta de aceptación de la IES en Chile, Colombia o México",
+      "Carta de motivación, CV y recomendaciones académicas",
+      "Carta de compromiso de retorno y certificado de salud"
+    ],
+    officialLink: "https://www.gob.pe/pronabec"
   },
   {
-    id: "opp-08",
+    id: "demo-opp-01",
+    isDemo: true,
+    featured: true,
+    title: "Cumbre Global de Jóvenes Científicos",
+    shortDescription: "Encuentro internacional de ciencia, investigación escolar y proyectos sostenibles para jóvenes.",
+    description: "Convocatoria demostrativa diseñada para ilustrar una cumbre juvenil donde adolescentes presentan proyectos científicos orientados al cuidado del agua, biodiversidad amazónica y tecnología limpia.",
+    category: "Tecnología y ciencia",
+    programType: "Cumbre / Conferencia",
+    ageGroup: "14–19 años",
+    location: "Internacional",
+    modality: "Virtual",
+    deadline: "Ejemplo referencial (Demo)",
+    institution: "Red Científica Juvenil (Ejemplo Demo)",
+    illustrationKey: "science",
+    imageUrl: "",
+    benefits: [
+      "Acceso a charlas magistrales y mentorías científicas (ejemplo)",
+      "Certificado digital de participación internacional (ejemplo)"
+    ],
+    requirements: [
+      "Tener entre 14 y 19 años (ejemplo)",
+      "Contar con una idea o proyecto escolar de investigación"
+    ],
+    documents: [
+      "Resumen del proyecto en PDF (máx. 2 páginas)",
+      "Autorización simple de apoderado para menores de edad"
+    ],
+    officialLink: "#convocatoria-demo"
+  },
+  {
+    id: "demo-opp-02",
+    isDemo: true,
+    featured: false,
+    title: "Programa de Exploración Vocacional",
+    shortDescription: "Descubre tu vocación profesional con mentorías prácticas y talleres guiados en Loreto.",
+    description: "Programa modelo enfocado en acompañar a estudiantes de secundaria de Loreto para explorar carreras STEM, humanidades, gestión ambiental y habilidades de liderazgo.",
+    category: "Liderazgo",
+    programType: "Programa Vocacional",
+    ageGroup: "15–17 años",
+    location: "Loreto",
+    modality: "Presencial",
+    deadline: "Ejemplo referencial (Demo)",
+    institution: "Iniciativa Vocacional Amazónica (Ejemplo Demo)",
+    illustrationKey: "vocational",
+    imageUrl: "/images/opp-vocational.jpg",
+    benefits: [
+      "Talleres vivenciales de orientación vocacional y proyecto de vida (ejemplo)",
+      "Acompañamiento grupal con profesionales de la región (ejemplo)"
+    ],
+    requirements: [
+      "Estudiantes de 15 a 17 años residentes en Loreto (ejemplo)",
+      "Cursar 4° o 5° de secundaria"
+    ],
+    documents: [
+      "Ficha de postulación básica",
+      "Constancia escolar simple"
+    ],
+    officialLink: "#convocatoria-demo"
+  },
+  {
+    id: "demo-opp-05",
+    isDemo: true,
+    featured: false,
     title: "Semillero de Escritura Creativa y Cuentacuentos de la Selva",
-    description: "Taller lúdico y concurso de narraciones mitológicas, relatos ecológicos y poesía para chicos y chicas que aman crear mundos a través de las palabras.",
-    category: "Becas y educación",
-    scope: "Loreto",
-    scopeDetail: "Loreto (modalidad con envíos por WhatsApp y radios locales)",
-    institution: "Casa de la Literatura y Culturas del Oriente",
-    requirements: [
-      "Adolescentes de 12 a 14 años",
-      "Ganas de escribir relatos cortos o poesías",
-      "Se aceptan trabajos escritos a mano con fotografía o en audio/video"
-    ],
-    benefits: [
-      "Publicación del libro antológico impreso 'Voces Jóvenes de la Selva'",
-      "Kits de libros de literatura universal y juvenil",
-      "Taller magistral con escritores y narradores orales reconocidos"
-    ],
-    deadline: "30 de Julio de 2026",
+    shortDescription: "Escribe, inspira y comparte relatos amazónicos con mentoría literaria juvenil.",
+    description: "Espacio demostrativo para potenciar la voz creativa de adolescentes y jóvenes mujeres mediante talleres de narrativa, crónica regional y narración oral.",
+    category: "Mujeres que impulsan",
+    programType: "Semillero Creativo",
+    ageGroup: "12–14 años",
+    location: "Loreto",
     modality: "Híbrida",
-    ageGroup: "12 a 14 años",
-    programType: "Taller / Bootcamp",
-    tags: ["Literatura", "Creatividad", "Cultura", "12-14 Años"],
-    featured: false,
-    womenFocus: false,
-    officialLink: "https://ejemplo.nexora.pe/cultura/semillero-escritura",
-    applicationSteps: [
-      "Enviar un cuento o poema breve (máximo 2 páginas).",
-      "Adjuntar datos de contacto de la madre, padre o apoderado.",
-      "Anuncio de seleccionados y entrega de diplomas en ceremonia cultural."
-    ]
-  },
-  {
-    id: "opp-09",
-    title: "Concurso Nacional de Innovación Escolar en Energías Limpias",
-    description: "Desafío nacional que premia proyectos escolares que aprovechen energía solar, biomasa o energía hidrocinética para escuelas rurales sin luz eléctrica.",
-    category: "Concursos",
-    scope: "Perú",
-    scopeDetail: "Todas las regiones del Perú",
-    institution: "Consejo de Innovación y Transición Energética",
-    requirements: [
-      "Equipos escolares de 3 a 5 estudiantes de 14 a 17 años",
-      "Asesoría de un docente de ciencias o matemáticas",
-      "Prototipo funcional a escala con memoria técnica de costos"
-    ],
+    deadline: "Ejemplo referencial (Demo)",
+    institution: "Colectivo Narradoras del Amazonas (Ejemplo Demo)",
+    illustrationKey: "writing",
+    imageUrl: "/images/opp-writing.jpg",
     benefits: [
-      "S/ 15,000 para implementar el proyecto en la comunidad escolar",
-      "Viaje a la Feria Nacional Tecnológica en Lima con todos los gastos cubiertos",
-      "Tablets para cada estudiante integrante del equipo ganador"
+      "Talleres semanales de escritura creativa y oralidad (ejemplo)",
+      "Publicación digital de antología juvenil (ejemplo)"
     ],
-    deadline: "14 de Octubre de 2026",
-    modality: "Híbrida",
-    ageGroup: "15 a 17 años",
-    programType: "Concurso / Hackathon",
-    tags: ["Energías Renovables", "Innovación", "Colegios", "Concurso Nacional"],
-    featured: false,
-    womenFocus: false,
-    officialLink: "https://ejemplo.nexora.pe/concursos/energias-limpias",
-    applicationSteps: [
-      "Ficha de inscripción técnica del proyecto.",
-      "Video de 3 minutos demostrando el prototipo en funcionamiento.",
-      "Ronda clasificatoria macro-regional.",
-      "Gran final nacional."
-    ]
-  },
-  {
-    id: "opp-10",
-    title: "Cumbre Global de Jóvenes Científicas (Virtual)",
-    description: "Encuentro internacional de 3 días con investigadoras de la NASA, centros de biomedicina y observatorios astronómicos para estudiantes hispanohablantes.",
-    category: "Tecnología y ciencia",
-    scope: "Internacional",
-    scopeDetail: "Evento 100% Online internacional",
-    institution: "Red Global de Mujeres por la Ciencia y la Tecnología",
     requirements: [
-      "Mujeres adolescentes de 14 a 19 años",
-      "Conexión a internet estable durante los días del evento",
-      "Deseo de interactuar con científicas y participar en mesas de debate"
+      "Adolescentes de 12 a 14 años apasionadas por la lectura y escritura (ejemplo)",
+      "Permiso de madre, padre o apoderado"
     ],
-    benefits: [
-      "Acceso sin costo a conferencias magistrales, talleres interactivos y sesiones Q&A",
-      "Certificado internacional de asistencia con aval académico",
-      "Acceso exclusivo al directorio mundial de oportunidades y becas para mujeres"
+    documents: [
+      "Relato libre de 1 página",
+      "Ficha de registro firmada por apoderado"
     ],
-    deadline: "05 de Julio de 2026",
-    modality: "Virtual",
-    ageGroup: "15 a 17 años",
-    programType: "Taller / Bootcamp",
-    tags: ["Internacional", "Mujeres en STEM", "Astronomía", "Ciencia"],
-    featured: true,
-    womenFocus: true,
-    officialLink: "https://ejemplo.nexora.pe/internacional/cumbre-cientificas",
-    applicationSteps: [
-      "Registro en línea antes de la fecha límite.",
-      "Confirmación de cupo por correo electrónico con enlace directo de acceso a las salas."
-    ]
-  },
-  {
-    id: "opp-11",
-    title: "Programa de Exploración Vocacional y Primer Paso Universitario",
-    description: "Ciclo de 6 talleres virtuales guiados por psicólogos y profesionales loretanos para identificar talentos, conocer campos laborales modernos y elegir carrera con seguridad.",
-    category: "Liderazgo",
-    scope: "Loreto",
-    scopeDetail: "Loreto (Conexión virtual abierta)",
-    institution: "Colectivo Vocación y Juventud Amazónica",
-    requirements: [
-      "Estudiantes de 4° y 5° de secundaria o egresados recientes (15 a 18 años)",
-      "Vivir en Loreto",
-      "Ganas de auto-conocerse y resolver dudas sobre el futuro profesional"
-    ],
-    benefits: [
-      "Test vocacional computarizado personalizado y sesión de devolución",
-      "Guía de becas nacionales e internacionales paso a paso",
-      "Panel de preguntas y respuestas en vivo con profesionales de diversas carreras"
-    ],
-    deadline: "22 de Junio de 2026",
-    modality: "Virtual",
-    ageGroup: "15 a 17 años",
-    programType: "Taller / Bootcamp",
-    tags: ["Orientación Vocacional", "Futuro", "Secundaria", "Gratuito"],
-    featured: false,
-    womenFocus: false,
-    officialLink: "https://ejemplo.nexora.pe/vocacional/primer-paso",
-    applicationSteps: [
-      "Inscripción rápida a través de formulario interactivo de NEXORA.",
-      "Ingreso al grupo de coordinación informativa para recibir enlaces de Zoom."
-    ]
-  },
-  {
-    id: "opp-12",
-    title: "Incubadora de Startups 'Selva Tech'",
-    description: "Aceleración de 4 meses para jóvenes de 18+ años que desarrollen plataformas digitales, aplicaciones móviles o soluciones IoT para logística fluvial y conservación.",
-    category: "Emprendimiento",
-    scope: "Perú",
-    scopeDetail: "Región Selva y plataformas virtuales",
-    institution: "Hub Tecnológico Amazónico",
-    requirements: [
-      "Jóvenes de 18 a 28 años",
-      "Producto digital mínimo viable (MVP) o prueba de concepto desarrollada",
-      "Al menos 2 integrantes en el equipo emprendedor"
-    ],
-    benefits: [
-      "Acceso a mentorías con líderes de startups de Latinoamérica",
-      "Espacio de coworking gratuito y beneficios en créditos cloud (AWS/Google Cloud)",
-      "Demo Day ante fondos de inversión de capital semilla"
-    ],
-    deadline: "30 de Agosto de 2026",
-    modality: "Híbrida",
-    ageGroup: "18 años a más",
-    programType: "Incubadora / Fondo Semilla",
-    tags: ["Startups", "Tecnología", "Emprendimiento", "Inversión"],
-    featured: false,
-    womenFocus: false,
-    officialLink: "https://ejemplo.nexora.pe/startups/selva-tech",
-    applicationSteps: [
-      "Postulación técnica con enlace al demo o repositorio del proyecto.",
-      "Evaluación técnica y entrevista con el equipo de inversión.",
-      "Inicio del programa intensivo de aceleración."
-    ]
+    officialLink: "#convocatoria-demo"
   }
 ];
-

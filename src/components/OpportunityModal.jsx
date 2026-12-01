@@ -4,8 +4,11 @@ import {
   IconHeart,
   IconExternalLink,
   IconCheckCircle,
-  IconShare,
-  IconInfo
+  IconInfo,
+  IconCalendar,
+  IconMapPin,
+  IconMonitor,
+  IconUsers
 } from './Icons';
 
 export const OpportunityModal = ({
@@ -18,9 +21,7 @@ export const OpportunityModal = ({
 }) => {
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
+      if (e.key === 'Escape') onClose();
     };
     if (isOpen) {
       document.body.style.overflow = 'hidden';
@@ -36,18 +37,7 @@ export const OpportunityModal = ({
 
   if (!isOpen || !opportunity) return null;
 
-  const handleShare = () => {
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(window.location.href);
-      onShowToast("¡Enlace de la convocatoria copiado al portapapeles!");
-    } else {
-      onShowToast("Comparte esta convocatoria con tus amigos.");
-    }
-  };
-
-  const handleApplyClick = () => {
-    onShowToast(`Abriendo portal oficial de: ${opportunity.title}`);
-  };
+  const isDemoLink = !opportunity.officialLink || opportunity.officialLink === '#convocatoria-demo';
 
   return (
     <div
@@ -56,228 +46,146 @@ export const OpportunityModal = ({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal-content" role="dialog" aria-modal="true">
-        {/* Cabecera del Modal */}
+      <div className="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-opp-title">
         <div className="modal-header">
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
-              <span style={{
-                background: 'rgba(23, 105, 255, 0.1)',
-                color: 'var(--c-bright-blue)',
-                padding: '0.25rem 0.75rem',
-                borderRadius: 'var(--radius-full)',
-                fontSize: '0.75rem',
-                fontWeight: 700,
-                textTransform: 'uppercase'
-              }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
+              <span className="section-badge badge-emerald" style={{ marginBottom: 0 }}>
                 {opportunity.category}
               </span>
-
-              <span style={{
-                background: '#F1F5F9',
-                color: 'var(--c-navy)',
-                padding: '0.25rem 0.65rem',
-                borderRadius: 'var(--radius-sm)',
-                fontSize: '0.75rem',
-                fontWeight: 600
-              }}>
-                📍 {opportunity.scopeDetail}
-              </span>
-
-              {opportunity.womenFocus && (
-                <span style={{
-                  background: 'rgba(157, 78, 221, 0.15)',
-                  color: '#7B2CBF',
-                  padding: '0.25rem 0.65rem',
-                  borderRadius: 'var(--radius-sm)',
-                  fontSize: '0.75rem',
-                  fontWeight: 700
-                }}>
-                  ✨ Mujeres STEM / Liderazgo
+              {opportunity.isDemo && (
+                <span className="section-badge badge-gold" style={{ marginBottom: 0 }}>
+                  <IconInfo size={13} />
+                  <span>Dato de demostración</span>
                 </span>
               )}
             </div>
-
-            <h2 style={{ fontSize: '1.5rem', color: 'var(--c-dark-blue)', lineHeight: 1.3 }}>
+            <h2 id="modal-opp-title" style={{ fontSize: '1.45rem', marginBottom: '0.25rem' }}>
               {opportunity.title}
             </h2>
-            <div style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', fontWeight: 600, marginTop: '0.25rem' }}>
-              Organizado por: <strong>{opportunity.institution}</strong>
-            </div>
+            <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+              Organiza: {opportunity.institution}
+            </p>
           </div>
 
-          <button
-            onClick={onClose}
-            className="modal-close-btn"
-            aria-label="Cerrar ventana"
-          >
+          <button onClick={onClose} className="modal-close-btn" aria-label="Cerrar ventana">
             <IconX size={20} />
           </button>
         </div>
 
-        {/* Cuerpo del Modal */}
-        <div className="modal-body">
-          {/* Ficha Rápida de Datos Clave */}
+        <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '1.35rem' }}>
+          {/* Meta rápida */}
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
-            gap: '1rem',
-            background: 'var(--c-light-gray)',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+            gap: '0.75rem',
+            background: 'var(--c-cream)',
+            padding: '1rem',
             borderRadius: 'var(--radius-md)',
-            padding: '1.25rem',
-            marginBottom: '1.75rem'
+            border: '1px solid var(--c-border)'
           }}>
-            <div>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', display: 'block' }}>Fecha Límite:</span>
-              <strong style={{ color: '#E65100', fontSize: '0.9rem' }}>📅 {opportunity.deadline}</strong>
+            <div style={{ fontSize: '0.84rem' }}>
+              <div style={{ color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                <IconUsers size={14} /> Edad
+              </div>
+              <strong style={{ color: 'var(--c-emerald-dark)' }}>{opportunity.ageGroup}</strong>
             </div>
-            <div>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', display: 'block' }}>Modalidad:</span>
-              <strong style={{ color: 'var(--c-navy)', fontSize: '0.9rem' }}>🖥️ {opportunity.modality}</strong>
+            <div style={{ fontSize: '0.84rem' }}>
+              <div style={{ color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                <IconMapPin size={14} /> Ubicación
+              </div>
+              <strong style={{ color: 'var(--c-emerald-dark)' }}>{opportunity.location}</strong>
             </div>
-            <div>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', display: 'block' }}>Edad Recomendada:</span>
-              <strong style={{ color: 'var(--c-navy)', fontSize: '0.9rem' }}>👥 {opportunity.ageGroup}</strong>
+            <div style={{ fontSize: '0.84rem' }}>
+              <div style={{ color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                <IconMonitor size={14} /> Modalidad
+              </div>
+              <strong style={{ color: 'var(--c-emerald-dark)' }}>{opportunity.modality}</strong>
             </div>
-            <div>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', display: 'block' }}>Tipo:</span>
-              <strong style={{ color: 'var(--c-bright-blue)', fontSize: '0.9rem' }}>🎯 {opportunity.programType}</strong>
+            <div style={{ fontSize: '0.84rem' }}>
+              <div style={{ color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                <IconCalendar size={14} /> Fecha de cierre
+              </div>
+              <strong style={{ color: 'var(--c-emerald-dark)' }}>{opportunity.deadline}</strong>
             </div>
           </div>
 
-          {/* Descripción Completa */}
-          <div style={{ marginBottom: '1.75rem' }}>
-            <h3 style={{ fontSize: '1.15rem', color: 'var(--c-dark-blue)', marginBottom: '0.5rem' }}>
-              Descripción de la Oportunidad
-            </h3>
-            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.65, fontSize: '0.975rem' }}>
+          {/* Descripción */}
+          <div>
+            <h3 style={{ fontSize: '1.05rem', marginBottom: '0.4rem' }}>Descripción</h3>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.94rem', lineHeight: 1.6 }}>
               {opportunity.description}
             </p>
           </div>
 
-          {/* Requisitos */}
-          <div style={{ marginBottom: '1.75rem' }}>
-            <h3 style={{ fontSize: '1.15rem', color: 'var(--c-dark-blue)', marginBottom: '0.75rem' }}>
-              Requisitos para Postular
-            </h3>
-            <ul style={{ listStyle: 'none', paddingLeft: 0, margin: 0 }}>
-              {opportunity.requirements.map((req, idx) => (
-                <li key={idx} style={{
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '0.6rem',
-                  marginBottom: '0.6rem',
-                  fontSize: '0.925rem',
-                  color: 'var(--text-primary)'
-                }}>
-                  <span style={{ color: 'var(--c-bright-blue)', marginTop: 2 }}>
-                    <IconCheckCircle size={18} />
-                  </span>
-                  <span>{req}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Beneficios Incluidos */}
-          <div style={{ marginBottom: '1.75rem' }}>
-            <h3 style={{ fontSize: '1.15rem', color: 'var(--c-dark-blue)', marginBottom: '0.75rem' }}>
-              Beneficios que Otorga
-            </h3>
-            <div style={{
-              background: 'rgba(0, 196, 159, 0.08)',
-              border: '1px solid rgba(0, 196, 159, 0.25)',
-              borderRadius: 'var(--radius-md)',
-              padding: '1.25rem'
-            }}>
-              <ul style={{ listStyle: 'none', paddingLeft: 0, margin: 0 }}>
-                {opportunity.benefits.map((ben, idx) => (
-                  <li key={idx} style={{
-                    display: 'flex',
-                    alignItems: 'flex-start',
-                    gap: '0.6rem',
-                    marginBottom: '0.5rem',
-                    fontSize: '0.925rem',
-                    color: 'var(--c-navy)'
-                  }}>
-                    <span style={{ color: '#00C49F', marginTop: 2 }}>✓</span>
-                    <span>{ben}</span>
+          {/* Beneficios */}
+          {opportunity.benefits?.length > 0 && (
+            <div>
+              <h3 style={{ fontSize: '1.05rem', marginBottom: '0.45rem' }}>Beneficios</h3>
+              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                {opportunity.benefits.map((b, idx) => (
+                  <li key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem', fontSize: '0.92rem', color: 'var(--text-secondary)' }}>
+                    <IconCheckCircle size={16} className="text-emerald" style={{ flexShrink: 0, marginTop: 3 }} />
+                    <span>{b}</span>
                   </li>
                 ))}
               </ul>
             </div>
-          </div>
+          )}
 
-          {/* Pasos para la postulación */}
-          <div style={{ marginBottom: '1.75rem' }}>
-            <h3 style={{ fontSize: '1.15rem', color: 'var(--c-dark-blue)', marginBottom: '0.75rem' }}>
-              Paso a Paso para Participar
-            </h3>
-            <ol style={{ paddingLeft: '1.25rem', margin: 0, color: 'var(--text-secondary)', fontSize: '0.925rem', lineHeight: 1.6 }}>
-              {opportunity.applicationSteps.map((step, idx) => (
-                <li key={idx} style={{ marginBottom: '0.5rem' }}>
-                  {step}
-                </li>
-              ))}
-            </ol>
-          </div>
+          {/* Requisitos */}
+          {opportunity.requirements?.length > 0 && (
+            <div>
+              <h3 style={{ fontSize: '1.05rem', marginBottom: '0.45rem' }}>Requisitos</h3>
+              <ul style={{ paddingLeft: '1.2rem', display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.92rem', color: 'var(--text-secondary)' }}>
+                {opportunity.requirements.map((r, idx) => (
+                  <li key={idx}>{r}</li>
+                ))}
+              </ul>
+            </div>
+          )}
 
-          {/* Aviso sobre datos demostrativos */}
-          <div style={{
-            background: '#FFFBEB',
-            border: '1px solid #FDE68A',
-            borderRadius: 'var(--radius-sm)',
-            padding: '0.75rem 1rem',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.6rem',
-            fontSize: '0.825rem',
-            color: '#92400E'
-          }}>
-            <IconInfo size={18} />
-            <span>
-              <strong>Nota de Transparencia:</strong> Esta convocatoria es un modelo demostrativo referencial creado para el diseño de la experiencia de usuario en NEXORA.
-            </span>
-          </div>
+          {/* Documentos necesarios */}
+          {opportunity.documents?.length > 0 && (
+            <div>
+              <h3 style={{ fontSize: '1.05rem', marginBottom: '0.45rem' }}>Documentos necesarios</h3>
+              <ul style={{ paddingLeft: '1.2rem', display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.92rem', color: 'var(--text-secondary)' }}>
+                {opportunity.documents.map((d, idx) => (
+                  <li key={idx}>{d}</li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
-        {/* Pie del Modal con Acciones */}
         <div className="modal-footer">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            {/* Guardar Favorito */}
-            <button
-              onClick={() => onToggleFavorite(opportunity.id)}
-              className="btn btn-outline-dark"
-              style={{ padding: '0.65rem 1rem', fontSize: '0.875rem' }}
-            >
-              <IconHeart size={18} fill={isFavorite} />
-              <span>{isFavorite ? 'Guardado' : 'Guardar en Favoritos'}</span>
-            </button>
-
-            {/* Compartir */}
-            <button
-              onClick={handleShare}
-              className="btn btn-outline-dark"
-              style={{ padding: '0.65rem 1rem', fontSize: '0.875rem' }}
-              title="Compartir enlace"
-            >
-              <IconShare size={18} />
-              <span>Compartir</span>
-            </button>
-          </div>
-
-          {/* Enlace Oficial Simulado */}
-          <a
-            href={opportunity.officialLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={handleApplyClick}
-            className="btn btn-primary"
-            style={{ padding: '0.65rem 1.4rem', fontSize: '0.9rem' }}
+          <button
+            onClick={() => onToggleFavorite(opportunity.id)}
+            className="btn btn-outline"
           >
-            <span>Ir a la Página Oficial de Postulación</span>
-            <IconExternalLink size={16} />
-          </a>
+            <IconHeart size={16} fill={isFavorite} />
+            <span>{isFavorite ? 'Guardado en favoritos' : 'Guardar en favoritos'}</span>
+          </button>
+
+          {isDemoLink ? (
+            <button
+              onClick={() => onShowToast('Esta es una convocatoria de demostración (enlace de prueba).')}
+              className="btn btn-primary"
+            >
+              <span>Enlace oficial (Demo)</span>
+              <IconExternalLink size={16} />
+            </button>
+          ) : (
+            <a
+              href={opportunity.officialLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary"
+            >
+              <span>Ir al enlace oficial</span>
+              <IconExternalLink size={16} />
+            </a>
+          )}
         </div>
       </div>
     </div>

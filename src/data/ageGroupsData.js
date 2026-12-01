@@ -1,53 +1,49 @@
-// Datos de oportunidades según la edad
+// Datos de "Encuentra tu programa" por edades (inspirado en EF)
 
 export const AGE_GROUPS_DATA = [
   {
-    id: "12 a 14 años",
+    id: "12–14 años",
     rangeTitle: "12 a 14 años",
     stage: "Descubrimiento y Curiosidad",
-    tagline: "Despierta tus talentos y descubre lo que te apasiona",
-    description: "La etapa ideal para explorar intereses sin presión, experimentar con la ciencia divertida, la literatura, la robótica con materiales sencillos y fortalecer la confianza en uno mismo.",
+    tagline: "Despierta tus talentos y da tus primeros pasos en ciencia y escritura.",
+    description: "Etapa ideal para explorar intereses sin presión, participar en semilleros creativos, clubes escolares y ferias juveniles.",
     keyFocus: [
-      "Clubes de lectura y escritura creativa",
-      "Olimpiadas escolares y ferias de ciencias formativas",
-      "Iniciación al pensamiento lógico y robótica básica",
-      "Actividades de arte, liderazgo escolar y deportes"
+      "Semilleros de escritura creativa y oralidad",
+      "Clubes escolares de ciencia y tecnología",
+      "Talleres de confianza y expresión juvenil"
     ],
-    recommendation: "Recomendado: Enfocarse en aprender jugando y hacer nuevos amigos con intereses similares.",
-    color: "#35D7F2",
+    bgColor: "var(--p-pink-bg)",
+    textColor: "var(--p-pink-text)",
     icon: "sparkles"
   },
   {
-    id: "15 a 17 años",
+    id: "15–17 años",
     rangeTitle: "15 a 17 años",
     stage: "Preparación y Vocación",
-    tagline: "Define tu camino, perfecciona tus habilidades y postula a tus primeros retos",
-    description: "Años cruciales de secundaria para orientar tu vocación, aprender herramientas tecnológicas modernas, fortalecer tu currículum escolar y postular a becas de pregrado e intercambios juveniles.",
+    tagline: "Define tu vocación, fortalece tu perfil y participa en retos nacionales.",
+    description: "Años clave de secundaria para orientar tu futuro profesional, explorar carreras STEM y postular a concursos de innovación.",
     keyFocus: [
-      "Orientación vocacional y test de aptitudes",
-      "Bootcamps de programación, IA y habilidades digitales",
-      "Academias de liderazgo y oratoria comunitaria",
-      "Postulación guiada a becas completas para educación superior"
+      "Exploración vocacional y mentorías en Loreto",
+      "Concursos nacionales de energías limpias y ciencia",
+      "Preparación temprana para becas de pregrado"
     ],
-    recommendation: "Recomendado: Mantener buen rendimiento escolar y construir una carta de motivación sólida.",
-    color: "#1769FF",
+    bgColor: "var(--p-mint-bg)",
+    textColor: "var(--p-mint-text)",
     icon: "compass"
   },
   {
-    id: "18 años a más",
-    rangeTitle: "18 años a más",
-    stage: "Despegue Profesional y Emprendimiento",
-    tagline: "Convierte tus ideas en proyectos reales y accede a educación superior",
-    description: "Para jóvenes que culminaron la secundaria o cursan estudios superiores: fondos semilla para emprendimientos, becas de posgrado, pasantías laborales y aceleración de iniciativas.",
+    id: "18–28 años",
+    rangeTitle: "18 a 28 años",
+    stage: "Despegue Profesional y Startups",
+    tagline: "Impulsa tus proyectos, accede a becas superiores e incubadoras.",
+    description: "Para jóvenes que culminaron el colegio o cursan estudios superiores: becas universitarias, incubadoras y redes globales.",
     keyFocus: [
-      "Becas integrales de pregrado y técnicas",
-      "Capital semilla para bio-emprendimientos y tecnología",
-      "Pasantías profesionales e intercambios internacionales",
-      "Redes de contactos e incubadoras de proyectos"
+      "Becas de pregrado y excelencia académica",
+      "Incubadoras de startups y bio-negocios Selva Tech",
+      "Cumbres científicas e intercambios internacionales"
     ],
-    recommendation: "Recomendado: Armar un portafolio de proyectos y postular con antelación a las fechas límite.",
-    color: "#00C49F",
+    bgColor: "var(--p-lila-bg)",
+    textColor: "var(--p-lila-text)",
     icon: "briefcase"
   }
 ];
-

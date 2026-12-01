@@ -3,237 +3,277 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { OpportunitiesSection } from './components/OpportunitiesSection';
 import { OpportunitiesMapSection } from './components/OpportunitiesMapSection';
+import { AgeGroupsSection } from './components/AgeGroupsSection';
 import { CategoriesSection } from './components/CategoriesSection';
 import { LoretoTalentSection } from './components/LoretoTalentSection';
 import { StoriesSection } from './components/StoriesSection';
-import { ExploreWorldSection } from './components/ExploreWorldSection';
-import { AgeGroupsSection } from './components/AgeGroupsSection';
 import { AboutSection } from './components/AboutSection';
 import { Footer } from './components/Footer';
 import { OpportunityModal } from './components/OpportunityModal';
 import { FavoritesDrawer } from './components/FavoritesDrawer';
+import { AdminPanel } from './components/AdminPanel';
 import { IconCheckCircle } from './components/Icons';
 import { OPPORTUNITIES_DATA } from './data/opportunitiesData';
+import { STORIES_DATA } from './data/storiesData';
+import { CATEGORIES_DATA } from './data/categoriesData';
+import { dataService } from './services/dataService';
 
 export function App() {
+  const [opportunities, setOpportunities] = useState(OPPORTUNITIES_DATA);
+  const [stories, setStories] = useState(STORIES_DATA);
+  const [categories, setCategories] = useState(CATEGORIES_DATA);
+
   const [selectedCategory, setSelectedCategory] = useState('Todas');
+  const [selectedLocation, setSelectedLocation] = useState('Todas');
+  const [selectedAge, setSelectedAge] = useState('Todas');
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedScope, setSelectedScope] = useState('Todos');
   const [activeOpportunity, setActiveOpportunity] = useState(null);
+  const [activeStory, setActiveStory] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isFavoritesOpen, setIsFavoritesOpen] = useState(false);
+  const [isAdminOpen, setIsAdminOpen] = useState(false);
+  const [isAdminAuth, setIsAdminAuth] = useState(false);
+  const [accessToken, setAccessToken] = useState(null);
+
+  const [favorites, setFavorites] = useState([]);
   const [toastMessage, setToastMessage] = useState('');
   const [toastVisible, setToastVisible] = useState(false);
 
-  // Cargar favoritos desde localStorage
-  const [favorites, setFavorites] = useState(() => {
-    try {
-      const saved = localStorage.getItem('nexora_favorites');
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
-
-  // Guardar favoritos en localStorage cuando cambian
   useEffect(() => {
-    try {
-      localStorage.setItem('nexora_favorites', JSON.stringify(favorites));
-    } catch (e) {
-      console.warn("No se pudo guardar en localStorage", e);
-    }
-  }, [favorites]);
+    dataService.fetchAll().then((res) => {
+      setOpportunities(res.opportunities);
+      setStories(res.stories);
+      setCategories(res.categories);
+    });
+  }, []);
 
   const showToast = (msg) => {
     setToastMessage(msg);
     setToastVisible(true);
-    setTimeout(() => {
-      setToastVisible(false);
-    }, 3200);
-  };
-
-  const handleToggleFavorite = (id) => {
-    setFavorites((prev) => {
-      if (prev.includes(id)) {
-        showToast("Oportunidad retirada de tus guardados.");
-        return prev.filter((item) => item !== id);
-      } else {
-        showToast("¡Oportunidad guardada con éxito en tus favoritos!");
-        return [...prev, id];
-      }
-    });
-  };
-
-  const handleRemoveFavorite = (id) => {
-    setFavorites((prev) => prev.filter((item) => item !== id));
-    showToast("Oportunidad eliminada de guardados.");
-  };
-
-  const handleClearFavorites = () => {
-    setFavorites([]);
-    showToast("Lista de oportunidades guardadas vaciada.");
+    setTimeout(() => setToastVisible(false), 3200);
   };
 
   const scrollToSection = (sectionId) => {
     const el = document.getElementById(sectionId);
     if (el) {
-      const yOffset = -75;
+      const yOffset = -76;
       const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
   };
 
-  // Búsqueda rápida desde el Hero o Navbar
+  const handleToggleFavorite = (id) => {
+    setFavorites((prev) => {
+      if (prev.includes(id)) {
+        showToast('Oportunidad retirada de favoritos.');
+        return prev.filter((item) => item !== id);
+      }
+      showToast('Oportunidad guardada en favoritos.');
+      return [...prev, id];
+    });
+  };
+
   const handleQuickSearch = (keyword) => {
     setSearchTerm(keyword);
     scrollToSection('oportunidades');
-    if (keyword.trim()) {
-      showToast(`Buscando: "${keyword}"`);
-    }
   };
 
-  // Abrir ficha por ID (desde el Hero o desde el Mapa)
-  const handleOpenById = (opportunityId) => {
-    const found = OPPORTUNITIES_DATA.find(o => o.id === opportunityId);
-    if (found) {
-      setActiveOpportunity(found);
-      setIsModalOpen(true);
-    }
-  };
-
-  // Filtrar catálogo por provincia o ámbito desde el mapa
-  const handleFilterByProvince = (provinceName) => {
-    if (provinceName === 'Perú') {
-      setSelectedScope('Perú');
-      setSearchTerm('');
-    } else if (provinceName === 'Internacional') {
-      setSelectedScope('Internacional');
-      setSearchTerm('');
-    } else {
-      setSelectedScope('Loreto');
-      setSearchTerm(provinceName);
-    }
-    scrollToSection('oportunidades');
-    showToast(`Mostrando oportunidades para: ${provinceName}`);
-  };
-
-  const handleSelectCategoryFromGrid = (categoryName) => {
+  const handleSelectCategory = (categoryName) => {
     setSelectedCategory(categoryName);
     scrollToSection('oportunidades');
-    showToast(`Filtrando oportunidades por: ${categoryName}`);
+    showToast(`Filtrando por: ${categoryName}`);
   };
 
-  const handleSelectScope = (scopeId) => {
-    setSelectedScope(scopeId);
-    scrollToSection('oportunidades');
-    showToast(`Mostrando oportunidades de alcance: ${scopeId}`);
+  // Handlers del Panel de Administración
+  const handleSaveOpportunity = async (opp, isNew) => {
+    try {
+      const res = await dataService.saveOpportunity(opp, accessToken, isNew);
+      setOpportunities((prev) =>
+        isNew ? [res.data, ...prev] : prev.map((item) => (item.id === opp.id ? res.data : item))
+      );
+      showToast(isNew ? 'Oportunidad agregada.' : 'Oportunidad actualizada.');
+    } catch {
+      showToast('Error guardando oportunidad.');
+    }
   };
 
-  const handleSelectAge = (ageRange) => {
-    scrollToSection('oportunidades');
-    showToast(`Mostrando oportunidades para el rango: ${ageRange}`);
+  const handleDeleteOpportunity = async (id) => {
+    try {
+      await dataService.deleteOpportunity(id, accessToken);
+      setOpportunities((prev) => prev.filter((item) => item.id !== id));
+      showToast('Oportunidad eliminada.');
+    } catch {
+      showToast('Error eliminando oportunidad.');
+    }
   };
 
-  const handleOpenDetails = (opp) => {
-    setActiveOpportunity(opp);
-    setIsModalOpen(true);
+  const handleToggleFeatured = (id) => {
+    setOpportunities((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, featured: !item.featured } : item))
+    );
+    showToast('Estado destacado actualizado.');
   };
 
-  const handleCloseDetails = () => {
-    setIsModalOpen(false);
+  const handleSaveStory = (story, isNew) => {
+    setStories((prev) =>
+      isNew ? [story, ...prev] : prev.map((item) => (item.id === story.id ? story : item))
+    );
+    showToast(isNew ? 'Historia agregada.' : 'Historia actualizada.');
+  };
+
+  const handleDeleteStory = (id) => {
+    setStories((prev) => prev.filter((item) => item.id !== id));
+    showToast('Historia eliminada.');
+  };
+
+  const handleAddCategory = (cat) => {
+    setCategories((prev) => [...prev, cat]);
+    showToast('Categoría agregada.');
+  };
+
+  const handleDeleteCategory = (id) => {
+    setCategories((prev) => prev.filter((c) => c.id !== id));
+    showToast('Categoría eliminada.');
   };
 
   return (
     <div className="nexora-app">
-      {/* 1. Navbar con indicador de estado y acceso rápido */}
       <Navbar
         favoritesCount={favorites.length}
         onOpenFavorites={() => setIsFavoritesOpen(true)}
         onQuickSearchClick={() => scrollToSection('oportunidades')}
+        onOpenAdmin={() => setIsAdminOpen(true)}
+        isAdminAuth={isAdminAuth}
       />
 
-      {/* 2. Sección Inicio (Hero Banner Mejorado con Buscador y Tabs) */}
-      <Hero
-        onExploreClick={() => scrollToSection('oportunidades')}
-        onLoretoClick={() => scrollToSection('loreto')}
-        onQuickSearch={handleQuickSearch}
-        onOpenFeatureDetails={handleOpenById}
-      />
+      <main>
+        <Hero
+          onExploreClick={() => scrollToSection('oportunidades')}
+          onQuickSearch={handleQuickSearch}
+          onNavigateSection={scrollToSection}
+        />
 
-      {/* 3. Sección Oportunidades (Buscador y Tarjetas sincronizadas) */}
-      <OpportunitiesSection
-        selectedCategory={selectedCategory}
-        onCategoryChange={setSelectedCategory}
-        searchTerm={searchTerm}
-        onSearchChange={setSearchTerm}
-        selectedScope={selectedScope}
-        onScopeChange={setSelectedScope}
-        onOpenDetails={handleOpenDetails}
-        favorites={favorites}
-        onToggleFavorite={handleToggleFavorite}
-      />
+        <OpportunitiesSection
+          opportunities={opportunities}
+          categories={categories}
+          selectedCategory={selectedCategory}
+          onCategoryChange={setSelectedCategory}
+          searchTerm={searchTerm}
+          onSearchChange={setSearchTerm}
+          selectedLocation={selectedLocation}
+          onLocationChange={setSelectedLocation}
+          selectedAge={selectedAge}
+          onAgeChange={setSelectedAge}
+          onOpenDetails={(opp) => {
+            setActiveOpportunity(opp);
+            setIsModalOpen(true);
+          }}
+          favorites={favorites}
+          onToggleFavorite={handleToggleFavorite}
+        />
 
-      {/* 4. NUEVO: Mapa Interactivo de Oportunidades (8 Provincias de Loreto, Perú y Global) */}
-      <OpportunitiesMapSection
-        onSelectOpportunity={handleOpenById}
-        onFilterByProvince={handleFilterByProvince}
-      />
+        <OpportunitiesMapSection
+          onSelectOpportunity={(oppId) => {
+            const found = opportunities.find((o) => o.id === oppId);
+            if (found) {
+              setActiveOpportunity(found);
+              setIsModalOpen(true);
+            }
+          }}
+          onFilterByScope={(scope) => {
+            setSelectedLocation(scope);
+            scrollToSection('oportunidades');
+            showToast(`Mostrando oportunidades para: ${scope}`);
+          }}
+        />
 
-      {/* 5. Sección Categorías (6 Áreas Formativas) */}
-      <CategoriesSection
-        onSelectCategory={handleSelectCategoryFromGrid}
-      />
+        <CategoriesSection
+          categories={categories}
+          onSelectCategory={handleSelectCategory}
+        />
 
-      {/* 6. Sección Loreto También Tiene Talento */}
-      <LoretoTalentSection
-        onExploreClick={() => scrollToSection('oportunidades')}
-      />
+        <AgeGroupsSection
+          onSelectAge={(ageRange) => {
+            setSelectedAge(ageRange);
+            scrollToSection('oportunidades');
+            showToast(`Mostrando programas para: ${ageRange}`);
+          }}
+        />
 
-      {/* 7. Sección Historias e Inspiración */}
-      <StoriesSection />
+        <LoretoTalentSection
+          stories={stories}
+          onStoriesClick={() => scrollToSection('historias')}
+          onReadStory={(story) => setActiveStory(story)}
+        />
 
-      {/* 8. Sección Explora el Mundo (Alcance Territorial) */}
-      <ExploreWorldSection
-        onSelectScope={handleSelectScope}
-      />
+        <StoriesSection
+          stories={stories}
+          activeStory={activeStory}
+          onSelectStory={setActiveStory}
+        />
 
-      {/* 9. Sección Oportunidades según la Edad */}
-      <AgeGroupsSection
-        onSelectAge={handleSelectAge}
-      />
+        <AboutSection />
+      </main>
 
-      {/* 10. Sección Sobre Nosotros */}
-      <AboutSection />
+      <Footer onNavigate={scrollToSection} />
 
-      {/* 11. Pie de Página */}
-      <Footer
-        onNavigate={scrollToSection}
-        onShowToast={showToast}
-      />
-
-      {/* Modal de Detalles de Oportunidad */}
       <OpportunityModal
         opportunity={activeOpportunity}
         isOpen={isModalOpen}
-        onClose={handleCloseDetails}
+        onClose={() => setIsModalOpen(false)}
         isFavorite={activeOpportunity ? favorites.includes(activeOpportunity.id) : false}
         onToggleFavorite={handleToggleFavorite}
         onShowToast={showToast}
       />
 
-      {/* Drawer de Favoritos */}
       <FavoritesDrawer
         isOpen={isFavoritesOpen}
         onClose={() => setIsFavoritesOpen(false)}
         favorites={favorites}
-        onRemoveFavorite={handleRemoveFavorite}
-        onClearAll={handleClearFavorites}
-        onOpenDetails={handleOpenDetails}
+        opportunities={opportunities}
+        onRemoveFavorite={(id) => {
+          setFavorites((prev) => prev.filter((item) => item !== id));
+          showToast('Eliminado de favoritos.');
+        }}
+        onClearAll={() => {
+          setFavorites([]);
+          showToast('Lista de favoritos vaciada.');
+        }}
+        onOpenDetails={(opp) => {
+          setActiveOpportunity(opp);
+          setIsModalOpen(true);
+        }}
       />
 
-      {/* Notificación Toast Flotante */}
+      <AdminPanel
+        isOpen={isAdminOpen}
+        onClose={() => setIsAdminOpen(false)}
+        isAdminAuth={isAdminAuth}
+        accessToken={accessToken}
+        onAuthSuccess={(token) => {
+          setAccessToken(token);
+          setIsAdminAuth(true);
+        }}
+        onLogout={() => {
+          setAccessToken(null);
+          setIsAdminAuth(false);
+          showToast('Sesión de administrador cerrada.');
+        }}
+        opportunities={opportunities}
+        stories={stories}
+        categories={categories}
+        onSaveOpportunity={handleSaveOpportunity}
+        onDeleteOpportunity={handleDeleteOpportunity}
+        onToggleFeatured={handleToggleFeatured}
+        onSaveStory={handleSaveStory}
+        onDeleteStory={handleDeleteStory}
+        onAddCategory={handleAddCategory}
+        onDeleteCategory={handleDeleteCategory}
+        onShowToast={showToast}
+      />
+
       <div className={`toast-notice ${toastVisible ? 'show' : ''}`} role="alert">
-        <IconCheckCircle size={20} className="text-cyan" />
+        <IconCheckCircle size={19} style={{ color: 'var(--c-gold)' }} />
         <span>{toastMessage}</span>
       </div>
     </div>

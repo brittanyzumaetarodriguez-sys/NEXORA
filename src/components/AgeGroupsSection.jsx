@@ -1,89 +1,72 @@
 import React from 'react';
 import { AGE_GROUPS_DATA } from '../data/ageGroupsData';
-import { IconSparkles, IconCompass, IconBriefcase, IconChevronRight } from './Icons';
+import { IconSparkles, IconCompass, IconBriefcase, IconChevronRight, IconCheckCircle } from './Icons';
 
 export const AgeGroupsSection = ({ onSelectAge }) => {
   const getAgeIcon = (icon) => {
     switch (icon) {
       case 'sparkles':
-        return <IconSparkles size={24} />;
+        return <IconSparkles size={22} />;
       case 'compass':
-        return <IconCompass size={24} />;
+        return <IconCompass size={22} />;
       case 'briefcase':
-        return <IconBriefcase size={24} />;
+        return <IconBriefcase size={22} />;
       default:
-        return <IconSparkles size={24} />;
+        return <IconSparkles size={22} />;
     }
   };
 
   return (
-    <section id="edades" className="section section-white">
+    <section id="edades" className="section section-cream">
       <div className="container">
-        {/* Encabezado */}
         <div className="section-header">
-          <div className="section-badge badge-blue">
-            <IconCompass size={16} />
-            <span>Ruta de Crecimiento</span>
+          <div className="section-badge badge-emerald">
+            <IconCompass size={15} />
+            <span>Encuentra tu programa</span>
           </div>
           <h2 className="section-title">
-            Oportunidades Diseñadas para tu Momento de Vida
+            Oportunidades pensadas según tu edad
           </h2>
           <p className="section-subtitle">
-            Cada etapa juvenil tiene sus propios desafíos e ilusiones. Elige tu grupo de edad
-            para descubrir las convocatorias pensadas especialmente para ti.
+            Elige tu rango de edad para descubrir las becas, semilleros y programas diseñados para tu etapa actual.
           </p>
         </div>
 
-        {/* 3 Grupos de Edad */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-          gap: '2rem'
+          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          gap: '1.5rem'
         }}>
           {AGE_GROUPS_DATA.map((group) => (
-            <div
+            <article
               key={group.id}
               style={{
-                background: '#FFFFFF',
-                borderRadius: 'var(--radius-lg)',
-                padding: '2.25rem',
-                border: '1.5px solid var(--c-border-light)',
+                background: 'var(--c-white)',
+                borderRadius: 'var(--radius-xl)',
+                padding: '1.85rem',
+                border: '1.5px solid var(--c-border)',
                 boxShadow: 'var(--shadow-sm)',
                 display: 'flex',
                 flexDirection: 'column',
-                transition: 'all var(--trans-base)',
-                position: 'relative',
-                overflow: 'hidden'
+                gap: '1rem',
+                transition: 'transform var(--trans-base), box-shadow var(--trans-base)'
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-6px)';
-                e.currentTarget.style.boxShadow = 'var(--shadow-md)';
-                e.currentTarget.style.borderColor = group.color;
+                e.currentTarget.style.transform = 'translateY(-5px)';
+                e.currentTarget.style.boxShadow = 'var(--shadow-lg)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = 'translateY(0)';
                 e.currentTarget.style.boxShadow = 'var(--shadow-sm)';
-                e.currentTarget.style.borderColor = 'var(--c-border-light)';
               }}
             >
-              {/* Barra superior */}
-              <div style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                right: 0,
-                height: 4,
-                background: group.color
-              }} />
-
-              {/* Cabecera de edad */}
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <div style={{
-                  width: 50,
-                  height: 50,
-                  borderRadius: 'var(--radius-md)',
-                  background: `${group.color}20`,
-                  color: group.color,
+                  width: 48,
+                  height: 48,
+                  borderRadius: 14,
+                  background: group.bgColor,
+                  color: group.textColor,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center'
@@ -92,64 +75,45 @@ export const AgeGroupsSection = ({ onSelectAge }) => {
                 </div>
 
                 <span style={{
-                  fontSize: '0.825rem',
-                  fontWeight: 800,
-                  padding: '0.35rem 0.9rem',
+                  padding: '0.32rem 0.9rem',
                   borderRadius: 'var(--radius-full)',
-                  background: 'var(--c-dark-blue)',
-                  color: 'var(--c-white)'
+                  background: 'var(--c-emerald-dark)',
+                  color: '#FFFFFF',
+                  fontSize: '0.82rem',
+                  fontWeight: 800
                 }}>
                   {group.rangeTitle}
                 </span>
               </div>
 
-              <h3 style={{ fontSize: '1.3rem', color: 'var(--c-dark-blue)', marginBottom: '0.35rem' }}>
-                {group.stage}
-              </h3>
-
-              <div style={{ color: group.color, fontSize: '0.85rem', fontWeight: 600, fontStyle: 'italic', marginBottom: '1rem' }}>
-                «{group.tagline}»
+              <div>
+                <div style={{ fontSize: '0.76rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--c-emerald)', marginBottom: '0.2rem' }}>
+                  {group.stage}
+                </div>
+                <h3 style={{ fontSize: '1.18rem', marginBottom: '0.4rem' }}>{group.tagline}</h3>
+                <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                  {group.description}
+                </p>
               </div>
 
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.925rem', lineHeight: 1.6, marginBottom: '1.5rem', flexGrow: 1 }}>
-                {group.description}
-              </p>
+              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.45rem', flex: 1 }}>
+                {group.keyFocus.map((item, idx) => (
+                  <li key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.45rem', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+                    <IconCheckCircle size={15} className="text-emerald" style={{ flexShrink: 0, marginTop: 3 }} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
 
-              {/* Enfoques clave */}
-              <div style={{
-                background: 'var(--c-light-gray)',
-                borderRadius: 'var(--radius-sm)',
-                padding: '1rem',
-                marginBottom: '1.25rem'
-              }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--c-dark-blue)', textTransform: 'uppercase', display: 'block', marginBottom: '0.5rem' }}>
-                  Enfoques Clave:
-                </span>
-                <ul style={{ listStyle: 'none', paddingLeft: 0, margin: 0, fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-                  {group.keyFocus.map((focus, idx) => (
-                    <li key={idx} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
-                      <span style={{ color: group.color }}>•</span>
-                      <span>{focus}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Recomendación */}
-              <p style={{ fontSize: '0.8rem', color: 'var(--c-navy)', fontWeight: 600, marginBottom: '1.5rem' }}>
-                💡 {group.recommendation}
-              </p>
-
-              {/* Botón de filtrar */}
               <button
                 onClick={() => onSelectAge(group.id)}
-                className="btn btn-outline-dark"
-                style={{ width: '100%', justifyContent: 'center' }}
+                className="btn btn-primary"
+                style={{ width: '100%' }}
               >
-                <span>Ver oportunidades de {group.rangeTitle}</span>
+                <span>Ver programas ({group.rangeTitle})</span>
                 <IconChevronRight size={16} />
               </button>
-            </div>
+            </article>
           ))}
         </div>
       </div>

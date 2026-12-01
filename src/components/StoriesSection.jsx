@@ -1,195 +1,183 @@
 import React, { useState } from 'react';
-import { STORIES_DATA } from '../data/storiesData';
-import { IconAward, IconCheckCircle, IconMapPin } from './Icons';
+import { IconSparkles, IconChevronRight, IconX, IconMapPin, IconInfo } from './Icons';
 
-export const StoriesSection = () => {
-  const [activeStoryId, setActiveStoryId] = useState(STORIES_DATA[0].id);
-
-  const activeStory = STORIES_DATA.find(s => s.id === activeStoryId) || STORIES_DATA[0];
+export const StoriesSection = ({ stories, activeStory, onSelectStory }) => {
+  const [localStory, setLocalStory] = useState(null);
+  const currentStory = activeStory !== undefined ? activeStory : localStory;
+  const setStory = onSelectStory || setLocalStory;
 
   return (
     <section id="historias" className="section section-white">
       <div className="container">
-        {/* Encabezado */}
         <div className="section-header">
-          <div className="section-badge badge-women">
-            <IconAward size={16} />
-            <span>Inspiración Juvenil</span>
+          <div className="section-badge badge-gold">
+            <IconSparkles size={15} />
+            <span>Historias Juveniles</span>
           </div>
           <h2 className="section-title">
-            Historias que Demuestran que Sí es Posible
+            Experiencias que inspiran a toda la región
           </h2>
           <p className="section-subtitle">
-            Conoce casos ilustrativos que representan la fuerza, la inventiva y el liderazgo de las y los jóvenes 
-            en la ciencia, el emprendimiento, la educación y la comunidad amazónica.
+            Relatos de jóvenes que apuestan por la ciencia, el emprendimiento y el liderazgo desde Loreto.
           </p>
-        </div>
-
-        {/* Nota de Transparencia de Prototipo */}
-        <div style={{
-          textAlign: 'center',
-          fontSize: '0.825rem',
-          color: 'var(--text-secondary)',
-          fontStyle: 'italic',
-          marginBottom: '2.5rem'
-        }}>
-          * Casos ilustrativos de orientación formativa y motivación para el prototipo de NEXORA.
-        </div>
-
-        {/* Selector de Pestañas por Categoría de Historia */}
-        <div style={{
-          display: 'flex',
-          justifyContent: 'center',
-          flexWrap: 'wrap',
-          gap: '0.6rem',
-          marginBottom: '2.5rem'
-        }}>
-          {STORIES_DATA.map((story) => {
-            const isActive = story.id === activeStoryId;
-            return (
-              <button
-                key={story.id}
-                onClick={() => setActiveStoryId(story.id)}
-                style={{
-                  padding: '0.65rem 1.25rem',
-                  borderRadius: 'var(--radius-full)',
-                  background: isActive ? 'var(--c-dark-blue)' : '#F1F5F9',
-                  color: isActive ? 'var(--c-cyan)' : 'var(--text-secondary)',
-                  fontWeight: 700,
-                  fontSize: '0.85rem',
-                  border: isActive ? '1px solid var(--c-bright-blue)' : '1px solid transparent',
-                  boxShadow: isActive ? 'var(--shadow-sm)' : 'none',
-                  transition: 'all var(--trans-fast)'
-                }}
-              >
-                {story.tag}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Detalle de la Historia Activa */}
-        <div style={{
-          background: 'linear-gradient(135deg, #07152F 0%, #0B2145 100%)',
-          color: '#FFFFFF',
-          borderRadius: 'var(--radius-lg)',
-          padding: '2.5rem',
-          boxShadow: 'var(--shadow-lg)',
-          display: 'grid',
-          gridTemplateColumns: 'minmax(280px, 1fr) 2fr',
-          gap: '2.5rem',
-          alignItems: 'center',
-          border: '1.5px solid rgba(53, 215, 242, 0.25)',
-          position: 'relative'
-        }}>
-          {/* Columna Izquierda: Perfil y Avatar Simulado */}
           <div style={{
-            background: 'rgba(255, 255, 255, 0.05)',
-            borderRadius: 'var(--radius-md)',
-            padding: '2rem',
-            textAlign: 'center',
-            border: '1px solid rgba(255, 255, 255, 0.1)'
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.45rem',
+            marginTop: '0.85rem',
+            padding: '0.35rem 0.9rem',
+            borderRadius: 'var(--radius-full)',
+            background: 'var(--c-cream)',
+            border: '1px solid var(--c-border)',
+            color: 'var(--text-secondary)',
+            fontSize: '0.78rem',
+            fontWeight: 600
           }}>
-            <div style={{
-              width: 86,
-              height: 86,
-              borderRadius: '50%',
-              background: `linear-gradient(135deg, var(--c-bright-blue), ${activeStory.badgeColor})`,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#FFFFFF',
-              fontSize: '2rem',
-              fontWeight: 800,
-              margin: '0 auto 1.25rem auto',
-              boxShadow: `0 8px 24px ${activeStory.badgeColor}40`
-            }}>
-              {activeStory.name.charAt(0)}
-            </div>
-
-            <span style={{
-              display: 'inline-block',
-              background: `rgba(255, 255, 255, 0.12)`,
-              color: activeStory.badgeColor,
-              padding: '0.25rem 0.75rem',
-              borderRadius: 'var(--radius-full)',
-              fontSize: '0.75rem',
-              fontWeight: 700,
-              textTransform: 'uppercase',
-              marginBottom: '0.6rem'
-            }}>
-              {activeStory.tag}
-            </span>
-
-            <h3 style={{ color: '#FFFFFF', fontSize: '1.4rem', marginBottom: '0.25rem' }}>
-              {activeStory.name}
-            </h3>
-
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '0.4rem',
-              color: 'var(--c-cyan)',
-              fontSize: '0.85rem',
-              fontWeight: 600,
-              marginBottom: '0.5rem'
-            }}>
-              <IconMapPin size={15} />
-              <span>{activeStory.location} ({activeStory.age})</span>
-            </div>
-
-            <p style={{ color: 'var(--text-light-muted)', fontSize: '0.85rem' }}>
-              {activeStory.role}
-            </p>
+            <IconInfo size={14} className="text-emerald" />
+            <span>Historias de demostración ilustrativas</span>
           </div>
+        </div>
 
-          {/* Columna Derecha: Cita y Trayectoria */}
-          <div>
-            <div style={{
-              fontSize: 'clamp(1.15rem, 2vw, 1.4rem)',
-              fontStyle: 'italic',
-              color: 'var(--c-cyan)',
-              marginBottom: '1.5rem',
-              lineHeight: 1.5,
-              fontWeight: 600
-            }}>
-              «{activeStory.quote}»
-            </div>
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(265px, 1fr))',
+          gap: '1.35rem'
+        }}>
+          {stories.map((story) => (
+            <article
+              key={story.id}
+              style={{
+                background: 'var(--c-cream)',
+                borderRadius: 'var(--radius-lg)',
+                border: '1.5px solid var(--c-border)',
+                overflow: 'hidden',
+                display: 'flex',
+                flexDirection: 'column',
+                boxShadow: 'var(--shadow-xs)',
+                transition: 'transform var(--trans-base), box-shadow var(--trans-base)'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-4px)';
+                e.currentTarget.style.boxShadow = 'var(--shadow-md)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = 'var(--shadow-xs)';
+              }}
+            >
+              {/* Cabecera visual / fotografía */}
+              <div style={{
+                height: 150,
+                background: story.avatarBg || 'var(--p-mint-bg)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                position: 'relative',
+                overflow: 'hidden'
+              }}>
+                {story.imageUrl ? (
+                  <img src={story.imageUrl} alt={story.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                ) : (
+                  <div style={{
+                    width: 78,
+                    height: 78,
+                    borderRadius: '50%',
+                    background: '#FFFFFF',
+                    color: story.avatarColor || 'var(--c-emerald-dark)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontFamily: 'var(--font-heading)',
+                    fontSize: '2rem',
+                    fontWeight: 800,
+                    boxShadow: 'var(--shadow-sm)'
+                  }}>
+                    {story.name.charAt(0)}
+                  </div>
+                )}
 
-            <p style={{
-              color: 'var(--text-light-muted)',
-              fontSize: '1rem',
-              lineHeight: 1.7,
-              marginBottom: '1.75rem'
-            }}>
-              {activeStory.bio}
-            </p>
-
-            <div style={{
-              background: 'rgba(53, 215, 242, 0.12)',
-              borderLeft: `4px solid ${activeStory.badgeColor}`,
-              borderRadius: 'var(--radius-sm)',
-              padding: '1rem 1.25rem',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.75rem'
-            }}>
-              <div style={{ color: activeStory.badgeColor, flexShrink: 0 }}>
-                <IconCheckCircle size={22} />
-              </div>
-              <div>
-                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#FFFFFF', textTransform: 'uppercase', display: 'block' }}>
-                  Logro Clave Inspirador:
-                </span>
-                <span style={{ fontSize: '0.925rem', color: '#FFFFFF', fontWeight: 600 }}>
-                  {activeStory.keyAchievement}
+                <span style={{
+                  position: 'absolute',
+                  top: 12,
+                  left: 12,
+                  background: 'rgba(255, 255, 255, 0.92)',
+                  color: 'var(--c-emerald-dark)',
+                  padding: '0.22rem 0.65rem',
+                  borderRadius: 'var(--radius-full)',
+                  fontSize: '0.72rem',
+                  fontWeight: 700
+                }}>
+                  {story.tag}
                 </span>
               </div>
-            </div>
-          </div>
+
+              <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.55rem', flex: 1 }}>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+                  {story.name} • {story.age}
+                </div>
+                <h3 style={{ fontSize: '1.05rem', lineHeight: 1.3 }}>{story.title}</h3>
+                <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                  {story.shortDescription}
+                </p>
+
+                <button
+                  onClick={() => setStory(story)}
+                  className="btn btn-outline"
+                  style={{ marginTop: 'auto', width: '100%', padding: '0.52rem 1rem', fontSize: '0.84rem' }}
+                >
+                  <span>Leer más</span>
+                  <IconChevronRight size={15} />
+                </button>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
+
+      {/* Modal de Historia Completa */}
+      {currentStory && (
+        <div
+          className="modal-overlay active"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setStory(null);
+          }}
+        >
+          <div className="modal-content" role="dialog" aria-modal="true" style={{ maxWidth: 620 }}>
+            <div className="modal-header">
+              <div>
+                <span className="section-badge badge-gold" style={{ marginBottom: '0.45rem' }}>
+                  {currentStory.tag} • Historia de demostración
+                </span>
+                <h2 style={{ fontSize: '1.35rem' }}>{currentStory.title}</h2>
+                <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.35rem', marginTop: '0.25rem' }}>
+                  <IconMapPin size={14} /> {currentStory.name} ({currentStory.age}) — {currentStory.location}
+                </p>
+              </div>
+              <button onClick={() => setStory(null)} className="modal-close-btn" aria-label="Cerrar historia">
+                <IconX size={20} />
+              </button>
+            </div>
+            <div className="modal-body">
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.96rem', lineHeight: 1.7, marginBottom: '1rem' }}>
+                {currentStory.fullStory}
+              </p>
+              {currentStory.achievement && (
+                <div style={{
+                  background: 'var(--c-emerald-soft)',
+                  border: '1px solid rgba(4, 120, 87, 0.2)',
+                  borderRadius: 'var(--radius-md)',
+                  padding: '0.85rem 1rem',
+                  color: 'var(--c-emerald-dark)',
+                  fontWeight: 700,
+                  fontSize: '0.88rem'
+                }}>
+                  Logro destacado: {currentStory.achievement}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

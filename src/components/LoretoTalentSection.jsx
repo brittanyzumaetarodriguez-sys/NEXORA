@@ -1,207 +1,164 @@
 import React from 'react';
-import { IconSparkles, IconAward, IconGlobe, IconCpu, IconChevronRight } from './Icons';
+import { IconTrophy, IconChevronRight, IconSparkles, IconMapPin } from './Icons';
 
-export const LoretoTalentSection = ({ onExploreClick }) => {
+export const LoretoTalentSection = ({ stories, onStoriesClick, onReadStory }) => {
+  const featuredYouth = stories.slice(0, 3);
+
   return (
-    <section id="loreto" className="section section-navy">
+    <section id="loreto" className="section section-mint">
       <div className="container">
-        {/* Encabezado */}
-        <div className="section-header">
-          <div className="section-badge badge-cyan">
-            <IconSparkles size={16} />
-            <span>Orgullo y Futuro Amazónico</span>
-          </div>
-          <h2 className="section-title" style={{ color: '#FFFFFF' }}>
-            Loreto También Tiene Talento: De la Selva para el Mundo
-          </h2>
-          <p className="section-subtitle" style={{ color: 'var(--text-light-muted)' }}>
-            Nacer o crecer a orillas de los ríos amazónicos no es un límite, sino una fuente inagotable
-            de resiliencia, creatividad y perspectiva única ante los retos del planeta.
-          </p>
-        </div>
-
-        {/* Tarjeta Destacada con Mensaje Motivador */}
+        {/* Banner destacado inspirado en la referencia visual con fotografía real del Amazonas */}
         <div style={{
-          background: 'linear-gradient(135deg, rgba(23, 105, 255, 0.2) 0%, rgba(53, 215, 242, 0.1) 100%)',
-          border: '1.5px solid rgba(53, 215, 242, 0.3)',
-          borderRadius: 'var(--radius-lg)',
-          padding: '2.5rem',
-          boxShadow: 'var(--shadow-card-dark)',
-          marginBottom: '3rem',
+          background: 'linear-gradient(115deg, rgba(6, 78, 59, 0.94) 0%, rgba(4, 108, 78, 0.84) 55%, rgba(6, 78, 59, 0.72) 100%), url(/images/loreto-amazon.jpg) center/cover no-repeat',
+          borderRadius: 'var(--radius-xl)',
+          padding: '2.6rem 2.5rem',
+          color: '#FFFFFF',
+          boxShadow: 'var(--shadow-lg)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '1.5rem',
+          marginBottom: '2.5rem',
           position: 'relative',
           overflow: 'hidden'
         }}>
-          <div style={{ maxWidth: 850, margin: '0 auto', textAlign: 'center' }}>
-            <span style={{
-              display: 'inline-block',
-              color: 'var(--c-cyan)',
-              fontSize: '1rem',
-              fontWeight: 800,
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
-              marginBottom: '1rem'
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', maxWidth: '640px', zIndex: 2 }}>
+            <div style={{
+              width: 60,
+              height: 60,
+              borderRadius: '16px',
+              background: 'rgba(245, 183, 49, 0.16)',
+              border: '1px solid rgba(245, 183, 49, 0.4)',
+              color: 'var(--c-gold)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0
             }}>
-              Manifiesto NEXORA
-            </span>
+              <IconTrophy size={30} />
+            </div>
 
-            <blockquote style={{
-              fontSize: 'clamp(1.3rem, 2.5vw, 1.85rem)',
-              fontWeight: 700,
-              color: '#FFFFFF',
-              lineHeight: 1.4,
-              marginBottom: '1.5rem',
-              fontFamily: 'var(--font-heading)'
-            }}>
-              «Tu origen geográfico nunca definirá el tamaño de tus sueños. Las herramientas, 
-              la preparación y las oportunidades están aquí para llevar tu voz y tu talento tan lejos 
-              como te lo propongas».
-            </blockquote>
+            <div>
+              <h2 style={{ color: '#FFFFFF', fontSize: 'clamp(1.5rem, 2.6vw, 2.1rem)', marginBottom: '0.35rem' }}>
+                Loreto también tiene talento
+              </h2>
+              <p style={{ color: 'rgba(255, 255, 255, 0.88)', fontSize: '0.98rem' }}>
+                Grandes ideas, jóvenes talentos y sueños que nacen en nuestra región.
+              </p>
+            </div>
+          </div>
 
-            <p style={{ color: 'var(--text-light-muted)', fontSize: '1.05rem', lineHeight: 1.6, marginBottom: '2rem' }}>
-              Desde Maynas, Alto Amazonas, Loreto-Nauta, Requena, Ucayali, Mariscal Ramón Castilla, 
-              Datem del Marañón hasta el Putumayo: en cada rincón de nuestra región hay mentes brillantes 
-              listas para liderar en ciencia, bioeconomía, arte, justicia comunitaria y tecnología.
-            </p>
-
-            <button
-              onClick={onExploreClick}
-              className="btn btn-cyan"
-              style={{ padding: '0.85rem 2.2rem' }}
-            >
-              <span>Acceder a las Convocatorias para Jóvenes de Loreto</span>
-              <IconChevronRight size={18} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap', zIndex: 2 }}>
+            <button onClick={onStoriesClick} className="btn btn-gold">
+              <span>Conoce sus historias</span>
+              <IconChevronRight size={16} />
             </button>
+            <span style={{
+              fontFamily: 'var(--font-heading)',
+              fontStyle: 'italic',
+              fontWeight: 700,
+              fontSize: '1.1rem',
+              color: 'var(--c-gold-soft)'
+            }}>
+              ¡Tú también puedes lograrlo!
+            </span>
           </div>
         </div>
 
-        {/* 4 Pilares del Talento de Loreto */}
+        {/* Tarjetas destacadas de talento joven (Demo) */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-          gap: '1.5rem'
+          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gap: '1.35rem'
         }}>
-          {/* Pilar 1 */}
-          <div style={{
-            background: 'rgba(7, 21, 47, 0.75)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
-            borderRadius: 'var(--radius-md)',
-            padding: '1.75rem',
-            backdropFilter: 'blur(10px)',
-            transition: 'transform var(--trans-fast)'
-          }}>
-            <div style={{
-              width: 46,
-              height: 46,
-              borderRadius: 'var(--radius-sm)',
-              background: 'rgba(53, 215, 242, 0.15)',
-              color: 'var(--c-cyan)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              marginBottom: '1.25rem'
-            }}>
-              <IconGlobe size={24} />
-            </div>
-            <h3 style={{ color: '#FFFFFF', fontSize: '1.15rem', marginBottom: '0.6rem' }}>
-              Resiliencia y Creatividad Fluvial
-            </h3>
-            <p style={{ color: 'var(--text-light-muted)', fontSize: '0.9rem', lineHeight: 1.55 }}>
-              Aprender a resolver problemas en entornos desafiantes convierte a los adolescentes de la Amazonía en innovadores natos, capaces de adaptarse y liderar ante la incertidumbre.
-            </p>
-          </div>
+          {featuredYouth.map((person) => (
+            <article
+              key={person.id}
+              style={{
+                background: 'var(--c-white)',
+                borderRadius: 'var(--radius-lg)',
+                padding: '1.5rem',
+                border: '1.5px solid var(--c-border)',
+                boxShadow: 'var(--shadow-sm)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.85rem'
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem' }}>
+                {person.imageUrl ? (
+                  <img
+                    src={person.imageUrl}
+                    alt={person.name}
+                    style={{ width: 54, height: 54, borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--c-emerald-bright)' }}
+                  />
+                ) : (
+                  <div style={{
+                    width: 54,
+                    height: 54,
+                    borderRadius: '50%',
+                    background: person.avatarBg || 'var(--p-mint-bg)',
+                    color: person.avatarColor || 'var(--p-mint-text)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontFamily: 'var(--font-heading)',
+                    fontWeight: 800,
+                    fontSize: '1.2rem',
+                    flexShrink: 0
+                  }}>
+                    {person.name.charAt(0)}
+                  </div>
+                )}
 
-          {/* Pilar 2: Enfoque Talento Femenino */}
-          <div style={{
-            background: 'rgba(7, 21, 47, 0.75)',
-            border: '1px solid rgba(157, 78, 221, 0.35)',
-            borderRadius: 'var(--radius-md)',
-            padding: '1.75rem',
-            backdropFilter: 'blur(10px)',
-            transition: 'transform var(--trans-fast)'
-          }}>
-            <div style={{
-              width: 46,
-              height: 46,
-              borderRadius: 'var(--radius-sm)',
-              background: 'rgba(157, 78, 221, 0.25)',
-              color: '#d8b4fe',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              marginBottom: '1.25rem'
-            }}>
-              <IconAward size={24} />
-            </div>
-            <h3 style={{ color: '#FFFFFF', fontSize: '1.15rem', marginBottom: '0.6rem' }}>
-              Liderazgo de Mujeres Amazónicas
-            </h3>
-            <p style={{ color: 'var(--text-light-muted)', fontSize: '0.9rem', lineHeight: 1.55 }}>
-              Visibilizamos activamente a niñas y jóvenes mujeres en STEM, oratoria, investigación biológica y emprendimiento, derribando prejuicios y abriendo espacios de decisión.
-            </p>
-          </div>
+                <div>
+                  <h3 style={{ fontSize: '1.05rem', marginBottom: '0.15rem' }}>{person.name}</h3>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                    <IconMapPin size={12} />
+                    <span>{person.location} • {person.age}</span>
+                  </div>
+                </div>
+              </div>
 
-          {/* Pilar 3 */}
-          <div style={{
-            background: 'rgba(7, 21, 47, 0.75)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
-            borderRadius: 'var(--radius-md)',
-            padding: '1.75rem',
-            backdropFilter: 'blur(10px)',
-            transition: 'transform var(--trans-fast)'
-          }}>
-            <div style={{
-              width: 46,
-              height: 46,
-              borderRadius: 'var(--radius-sm)',
-              background: 'rgba(0, 196, 159, 0.2)',
-              color: '#00C49F',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              marginBottom: '1.25rem'
-            }}>
-              <IconCpu size={24} />
-            </div>
-            <h3 style={{ color: '#FFFFFF', fontSize: '1.15rem', marginBottom: '0.6rem' }}>
-              Bioeconomía y Tecnología Sostenible
-            </h3>
-            <p style={{ color: 'var(--text-light-muted)', fontSize: '0.9rem', lineHeight: 1.55 }}>
-              La riqueza biológica de Loreto unida a la programación y la robótica crea soluciones para preservar nuestros ecosistemas y generar oportunidades económicas dignas.
-            </p>
-          </div>
+              <p style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--c-emerald-dark)' }}>
+                {person.title}
+              </p>
+              <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                {person.shortDescription}
+              </p>
 
-          {/* Pilar 4 */}
-          <div style={{
-            background: 'rgba(7, 21, 47, 0.75)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
-            borderRadius: 'var(--radius-md)',
-            padding: '1.75rem',
-            backdropFilter: 'blur(10px)',
-            transition: 'transform var(--trans-fast)'
-          }}>
-            <div style={{
-              width: 46,
-              height: 46,
-              borderRadius: 'var(--radius-sm)',
-              background: 'rgba(23, 105, 255, 0.2)',
-              color: 'var(--c-cyan)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              marginBottom: '1.25rem'
-            }}>
-              <IconSparkles size={24} />
-            </div>
-            <h3 style={{ color: '#FFFFFF', fontSize: '1.15rem', marginBottom: '0.6rem' }}>
-              Conexión Sin Fronteras
-            </h3>
-            <p style={{ color: 'var(--text-light-muted)', fontSize: '0.9rem', lineHeight: 1.55 }}>
-              NEXORA democratiza la información para que ninguna beca, fondo de financiamiento o pasantía internacional quede fuera del alcance por falta de difusión oportuna.
-            </p>
-          </div>
+              <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <span style={{
+                  fontSize: '0.72rem',
+                  fontWeight: 700,
+                  color: 'var(--c-gold-dark)',
+                  background: 'var(--c-gold-soft)',
+                  padding: '0.2rem 0.6rem',
+                  borderRadius: 'var(--radius-full)'
+                }}>
+                  <IconSparkles size={11} style={{ display: 'inline', marginRight: 3 }} />
+                  Historia Demo
+                </span>
+                <button
+                  onClick={() => onReadStory(person)}
+                  style={{
+                    color: 'var(--c-emerald)',
+                    fontWeight: 700,
+                    fontSize: '0.84rem',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.25rem'
+                  }}
+                >
+                  <span>Leer más</span>
+                  <IconChevronRight size={14} />
+                </button>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
   );
 };
-

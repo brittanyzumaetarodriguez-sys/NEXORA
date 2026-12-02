@@ -1208,8 +1208,10 @@ img {
   border-radius: var(--radius-xl);
   width: 100%;
   max-width: 780px;
-  max-height: 90vh;
-  overflow-y: auto;
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   box-shadow: var(--shadow-lg);
   position: relative;
   transform: translateY(16px) scale(0.98);
@@ -1221,12 +1223,13 @@ img {
 }
 
 .modal-header {
-  padding: 1.5rem 2rem 1.25rem;
+  padding: 1.35rem 1.75rem 1.1rem;
   border-bottom: 1px solid var(--c-border);
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
+  flex-shrink: 0;
 }
 
 .modal-close-btn {
@@ -1247,19 +1250,31 @@ img {
 }
 
 .modal-body {
-  padding: 1.75rem 2rem;
+  padding: 1.5rem 1.75rem;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  flex: 1;
+}
+
+.modal-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  background: var(--c-cream);
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--c-border);
 }
 
 .modal-footer {
-  padding: 1.15rem 2rem;
+  padding: 1rem 1.75rem;
   border-top: 1px solid var(--c-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.85rem;
   background: var(--c-cream);
-  border-bottom-left-radius: var(--radius-xl);
-  border-bottom-right-radius: var(--radius-xl);
+  flex-shrink: 0;
 }
 
 /* Toast de notificación */
@@ -1451,10 +1466,38 @@ img {
     align-items: stretch;
   }
 
+  .modal-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .modal-content {
+    max-height: 92dvh;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
   .modal-header,
   .modal-body,
   .modal-footer {
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
+    padding-left: 1.15rem;
+    padding-right: 1.15rem;
+  }
+
+  .modal-meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0.8rem;
+  }
+
+  .modal-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 0.6rem;
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .modal-footer .btn {
+    width: 100%;
+    justify-content: center;
   }
 }

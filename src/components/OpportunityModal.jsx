@@ -60,10 +60,10 @@ export const OpportunityModal = ({
                 </span>
               )}
             </div>
-            <h2 id="modal-opp-title" style={{ fontSize: '1.45rem', marginBottom: '0.25rem' }}>
+            <h2 id="modal-opp-title" style={{ fontSize: 'clamp(1.18rem, 3.8vw, 1.45rem)', marginBottom: '0.25rem' }}>
               {opportunity.title}
             </h2>
-            <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+            <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
               Organiza: {opportunity.institution}
             </p>
           </div>
@@ -73,17 +73,9 @@ export const OpportunityModal = ({
           </button>
         </div>
 
-        <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '1.35rem' }}>
+        <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           {/* Meta rápida */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
-            gap: '0.75rem',
-            background: 'var(--c-cream)',
-            padding: '1rem',
-            borderRadius: 'var(--radius-md)',
-            border: '1px solid var(--c-border)'
-          }}>
+          <div className="modal-meta-grid">
             <div style={{ fontSize: '0.84rem' }}>
               <div style={{ color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                 <IconUsers size={14} /> Edad

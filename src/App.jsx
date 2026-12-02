@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { FeaturedOpportunitiesSection } from './components/FeaturedOpportunitiesSection';
 import { OpportunitiesSection } from './components/OpportunitiesSection';
 import { OpportunitiesMapSection } from './components/OpportunitiesMapSection';
 import { AgeGroupsSection } from './components/AgeGroupsSection';
@@ -148,9 +149,28 @@ export function App() {
 
       <main>
         <Hero
-          onExploreClick={() => scrollToSection('oportunidades')}
           onQuickSearch={handleQuickSearch}
-          onNavigateSection={scrollToSection}
+          onSelectQuickTile={(tile) => {
+            if (tile.location) {
+              setSelectedLocation(tile.location);
+              setSelectedCategory('Todas');
+            } else {
+              setSelectedCategory(tile.category);
+              setSelectedLocation('Todas');
+            }
+            scrollToSection('oportunidades');
+            showToast(`Explorando: ${tile.label}`);
+          }}
+        />
+
+        <FeaturedOpportunitiesSection
+          opportunities={opportunities}
+          categories={categories}
+          onOpenDetails={(opp) => {
+            setActiveOpportunity(opp);
+            setIsModalOpen(true);
+          }}
+          onViewAll={() => scrollToSection('oportunidades')}
         />
 
         <OpportunitiesSection

@@ -3,14 +3,17 @@ import {
   IconHeart,
   IconMenu,
   IconX,
-  IconSearch,
   IconUser,
-  IconInstagram,
-  IconFacebook,
-  IconYoutube
+  IconSparkles,
+  IconStar,
+  IconMapPin,
+  IconUsers,
+  IconBookOpen,
+  IconCompass,
+  IconInfo
 } from './Icons';
 
-export const Navbar = ({ favoritesCount, onOpenFavorites, onQuickSearchClick, onOpenAdmin, isAdminAuth }) => {
+export const Navbar = ({ favoritesCount, onOpenFavorites, onOpenAdmin, isAdminAuth }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
@@ -18,7 +21,7 @@ export const Navbar = ({ favoritesCount, onOpenFavorites, onQuickSearchClick, on
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 24);
     const handleResize = () => {
-      if (window.innerWidth > 1120) setMobileMenuOpen(false);
+      if (window.innerWidth > 1160) setMobileMenuOpen(false);
     };
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') setMobileMenuOpen(false);
@@ -46,13 +49,13 @@ export const Navbar = ({ favoritesCount, onOpenFavorites, onQuickSearchClick, on
   };
 
   const navItems = [
-    { id: 'hero', label: 'Inicio' },
-    { id: 'oportunidades', label: 'Oportunidades' },
-    { id: 'mapa', label: 'Mapa' },
-    { id: 'edades', label: 'Edades' },
-    { id: 'categorias', label: 'Categorías' },
-    { id: 'historias', label: 'Historias' },
-    { id: 'nosotros', label: 'Nosotros' }
+    { id: 'hero', label: 'Inicio', icon: <IconSparkles size={15} /> },
+    { id: 'oportunidades', label: 'Oportunidades', icon: <IconStar size={15} /> },
+    { id: 'mapa', label: 'Mapa', icon: <IconMapPin size={15} /> },
+    { id: 'edades', label: 'Por edad', icon: <IconUsers size={15} /> },
+    { id: 'categorias', label: 'Categorías', icon: <IconCompass size={15} /> },
+    { id: 'historias', label: 'Historias', icon: <IconBookOpen size={15} /> },
+    { id: 'nosotros', label: 'Sobre NEXORA', icon: <IconInfo size={15} /> }
   ];
 
   return (
@@ -60,30 +63,33 @@ export const Navbar = ({ favoritesCount, onOpenFavorites, onQuickSearchClick, on
       <header className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
         <div className="container navbar-inner">
           {/* Logotipo NEXORA */}
-          <a
-            href="#hero"
-            onClick={(e) => { e.preventDefault(); handleNavClick('hero'); }}
-            className="brand-logo"
-          >
-            <img
-              src="/images/nexora-icon.jpg"
-              alt="Logo NEXORA"
-              style={{
-                width: 44,
-                height: 44,
-                borderRadius: 12,
-                objectFit: 'cover',
-                boxShadow: '0 4px 14px rgba(6, 78, 59, 0.22)',
-                flexShrink: 0
-              }}
-            />
-            <div className="brand-text-group">
-              <span className="brand-title">NEXORA</span>
-              <span className="brand-tagline">Tu origen no limita tu futuro</span>
-            </div>
-          </a>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem', flexShrink: 0 }}>
+            <a
+              href="#hero"
+              onClick={(e) => { e.preventDefault(); handleNavClick('hero'); }}
+              className="brand-logo"
+            >
+              <img
+                src="/images/nexora-icon.jpg"
+                alt="Logo NEXORA"
+                style={{
+                  width: 42,
+                  height: 42,
+                  borderRadius: 12,
+                  objectFit: 'cover',
+                  boxShadow: '0 4px 12px rgba(6, 78, 59, 0.18)',
+                  flexShrink: 0
+                }}
+              />
+              <div className="brand-text-group">
+                <span className="brand-title">NEXORA</span>
+                <span className="brand-tagline">Tu origen no limita tu futuro</span>
+              </div>
+            </a>
+            <span className="nav-divider" />
+          </div>
 
-          {/* Navegación Desktop */}
+          {/* Navegación Desktop con iconos */}
           <nav className="nav-desktop" aria-label="Menú principal">
             <ul className="nav-links">
               {navItems.map((item) => (
@@ -93,35 +99,17 @@ export const Navbar = ({ favoritesCount, onOpenFavorites, onQuickSearchClick, on
                     onClick={(e) => { e.preventDefault(); handleNavClick(item.id); }}
                     className={`nav-link ${activeSection === item.id ? 'active' : ''}`}
                   >
-                    {item.label}
+                    {item.icon}
+                    <span>{item.label}</span>
                   </a>
                 </li>
               ))}
             </ul>
           </nav>
 
-          {/* Acciones del Navbar y Redes Sociales (estilo Eurodesk) */}
+          {/* Acciones Derecha */}
           <div className="nav-actions">
-            <div className="nav-socials" aria-label="Redes sociales de NEXORA">
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="nav-social-link" aria-label="Instagram de NEXORA" title="Instagram">
-                <IconInstagram size={16} />
-              </a>
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="nav-social-link" aria-label="Facebook de NEXORA" title="Facebook">
-                <IconFacebook size={16} />
-              </a>
-              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="nav-social-link" aria-label="YouTube de NEXORA" title="YouTube">
-                <IconYoutube size={16} />
-              </a>
-            </div>
-
-            <button
-              onClick={onQuickSearchClick}
-              className="nav-icon-btn"
-              title="Buscar oportunidades"
-              aria-label="Buscar oportunidades"
-            >
-              <IconSearch size={18} />
-            </button>
+            <span className="nav-divider" />
 
             <button
               onClick={onOpenFavorites}
@@ -137,8 +125,8 @@ export const Navbar = ({ favoritesCount, onOpenFavorites, onQuickSearchClick, on
             <button
               onClick={onOpenAdmin}
               className="nav-admin-btn"
-              title="Acceso de administrador"
-              aria-label="Acceso de administrador"
+              title="Acceso administrador"
+              aria-label="Acceso administrador"
             >
               <IconUser size={16} />
               <span className="nav-admin-label">{isAdminAuth ? 'Panel Admin' : 'Admin'}</span>
@@ -182,8 +170,10 @@ export const Navbar = ({ favoritesCount, onOpenFavorites, onQuickSearchClick, on
               <a
                 href={`#${item.id}`}
                 onClick={(e) => { e.preventDefault(); handleNavClick(item.id); }}
+                style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}
               >
-                {item.label}
+                {item.icon}
+                <span>{item.label}</span>
               </a>
             </li>
           ))}
@@ -200,7 +190,7 @@ export const Navbar = ({ favoritesCount, onOpenFavorites, onQuickSearchClick, on
           </button>
           <button
             onClick={() => { setMobileMenuOpen(false); onOpenAdmin(); }}
-            className="btn btn-gold"
+            className="btn btn-primary"
             style={{ width: '100%' }}
           >
             <IconUser size={16} />

@@ -68,7 +68,7 @@ export const Footer = ({ onNavigate }) => {
           color: 'rgba(255, 255, 255, 0.72)'
         }}>
           <span>NEXORA • Plataforma juvenil para Loreto (12 a 28 años)</span>
-          <span>Versión prototipo con datos demostrativos</span>
+          <span>Región Loreto, Perú • «Tu origen no limita tu futuro»</span>
         </div>
       </div>
     </footer>

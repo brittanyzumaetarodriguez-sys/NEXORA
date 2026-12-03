@@ -64,7 +64,7 @@ export const dataService = {
     }
   },
 
-  // Autenticación real contra Supabase Auth (nunca contraseña hardcodeada en JS)
+  // Autenticación real de usuario / administrador contra Supabase Auth
   async signInAdmin(email, password) {
     if (!isSupabaseConfigured) {
       return {
@@ -93,6 +93,39 @@ export const dataService = {
       };
     } catch {
       return { ok: false, error: 'No se pudo conectar con el servidor de autenticación.' };
+    }
+  },
+
+  async signUpUser(email, password, metadata = {}) {
+    if (!isSupabaseConfigured) {
+      return {
+        ok: true,
+        mode: 'demo',
+        user: { email, user_metadata: metadata }
+      };
+    }
+
+    try {
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/signup`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: SUPABASE_ANON_KEY
+        },
+        body: JSON.stringify({ email, password, data: metadata })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        return { ok: false, error: data.error_description || data.msg || 'No se pudo completar el registro.' };
+      }
+      return {
+        ok: true,
+        mode: 'supabase',
+        accessToken: data.access_token || null,
+        user: data.user || { email, user_metadata: metadata }
+      };
+    } catch {
+      return { ok: false, error: 'No se pudo conectar con el servidor de registro.' };
     }
   },
 

@@ -219,7 +219,7 @@ export const OpportunitiesMapSection = ({ onSelectOpportunity, onFilterByScope }
 
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '0.55rem' }}>
-                  Convocatorias sugeridas (Demo)
+                  Convocatorias destacadas en esta provincia
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                   {selectedProvince.highlightOpportunities.map((item, idx) => (

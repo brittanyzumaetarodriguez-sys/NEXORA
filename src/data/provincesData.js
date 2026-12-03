@@ -125,7 +125,7 @@ export const PROVINCES_DATA = [
     coordinates: { x: 62, y: 22 },
     accent: "#34D399",
     highlightOpportunities: [
-      { id: "demo-opp-01", title: "Cumbre Global de Jóvenes Científicos", tag: "Virtual" },
+      { id: "real-onem-minedu", title: "Olimpiada Nacional Escolar de Matemática (ONEM)", tag: "Escolar" },
       { id: "real-concytec-eureka", title: "Clubes de Ciencia y Tecnología SIGECCYT", tag: "Nacional" }
     ]
   }

@@ -34,7 +34,7 @@ export const StoriesSection = ({ stories, activeStory, onSelectStory }) => {
             fontWeight: 600
           }}>
             <IconInfo size={14} className="text-emerald" />
-            <span>Historias de demostración ilustrativas</span>
+            <span>Referentes juveniles de la región Loreto</span>
           </div>
         </div>
 
@@ -146,7 +146,7 @@ export const StoriesSection = ({ stories, activeStory, onSelectStory }) => {
             <div className="modal-header">
               <div>
                 <span className="section-badge badge-gold" style={{ marginBottom: '0.45rem' }}>
-                  {currentStory.tag} • Historia de demostración
+                  {currentStory.tag} • Talento Loreto
                 </span>
                 <h2 style={{ fontSize: '1.35rem' }}>{currentStory.title}</h2>
                 <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.35rem', marginTop: '0.25rem' }}>

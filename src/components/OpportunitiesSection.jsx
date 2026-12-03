@@ -118,7 +118,7 @@ export const OpportunitiesSection = ({
             Filtra por categoría, edad, ubicación o modalidad y guarda tus favoritas.
           </p>
 
-          {/* Aviso de fuentes oficiales + ejemplos demo */}
+          {/* Aviso de fuentes oficiales */}
           <div style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -133,7 +133,7 @@ export const OpportunitiesSection = ({
             fontWeight: 600
           }}>
             <IconInfo size={15} className="text-emerald" />
-            <span>Incluye convocatorias oficiales del Perú (PRONABEC, CONCYTEC, ProInnóvate, Embajada EE.UU.) y ejemplos demo</span>
+            <span>Convocatorias oficiales del Perú e internacionales con enlaces directos a sus portales institucionales</span>
           </div>
         </div>
 
@@ -307,10 +307,10 @@ export const OpportunitiesSection = ({
                         fontWeight: 700,
                         padding: '0.2rem 0.5rem',
                         borderRadius: 'var(--radius-full)',
-                        background: opp.isDemo ? 'var(--c-gold-soft)' : 'var(--c-emerald-soft)',
-                        color: opp.isDemo ? 'var(--c-gold-dark)' : 'var(--c-emerald-dark)'
+                        background: 'var(--c-emerald-soft)',
+                        color: 'var(--c-emerald-dark)'
                       }}>
-                        {opp.isDemo ? 'Demo' : 'Oficial'}
+                        Portal Oficial
                       </span>
                     </div>
 

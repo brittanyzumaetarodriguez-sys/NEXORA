@@ -1,6 +1,5 @@
-// Catálogo de oportunidades de NEXORA
-// Combina programas reales verificados del Perú y el mundo (PRONABEC, CONCYTEC, ProInnóvate, Embajada EE.UU.)
-// junto con convocatorias modelo de demostración para la región Loreto.
+// Catálogo oficial de oportunidades de NEXORA
+// Todas las convocatorias corresponden a programas reales de instituciones del Perú y cooperación internacional.
 
 export const OPPORTUNITIES_DATA = [
   {
@@ -47,7 +46,7 @@ export const OPPORTUNITIES_DATA = [
     shortDescription: "Intercambio 100% financiado en Estados Unidos para escolares líderes de secundaria comprometidos con su comunidad.",
     description: "Iniciativa del Departamento de Estado de los Estados Unidos impulsada en el Perú por su Embajada junto a World Learning. Combina un intercambio intensivo de 2 a 3 semanas en EE.UU. con la ejecución de un proyecto comunitario en tu región al retornar.",
     category: "Liderazgo",
-    programType: "Programa Vocacional",
+    programType: "Programa de Intercambio",
     ageGroup: "15–17 años",
     location: "Internacional",
     modality: "Presencial",
@@ -115,7 +114,7 @@ export const OPPORTUNITIES_DATA = [
     title: "Feria Escolar Nacional EUREKA & Clubes de Ciencia",
     shortDescription: "El mayor certamen escolar de indagación científica y soluciones tecnológicas organizado por MINEDU y CONCYTEC.",
     description: "Competencia oficial por etapas (Colegio, UGEL, Regional y Nacional en Perú con Ciencia) donde estudiantes de primaria y secundaria presentan investigaciones científicas, soluciones tecnológicas o indagación cualitativa guiados por un docente asesor.",
-    category: "Concursos y experiencias",
+    category: "Tecnología y ciencia",
     programType: "Concurso Escolar",
     ageGroup: "12–14 años",
     location: "Loreto",
@@ -149,7 +148,7 @@ export const OPPORTUNITIES_DATA = [
     shortDescription: "Intercambio presencial de un semestre en Chile, Colombia o México con manutención, pasajes y seguro cubiertos.",
     description: "Programa de cooperación académica gestionado por PRONABEC en el Perú para que estudiantes universitarios de pregrado realicen una estancia académica en universidades en convenio de Chile, Colombia o México en áreas STEM, medio ambiente y gestión.",
     category: "Becas y educación",
-    programType: "Beca de Pregrado",
+    programType: "Beca de Intercambio",
     ageGroup: "18–28 años",
     location: "Internacional",
     modality: "Presencial",
@@ -175,93 +174,100 @@ export const OPPORTUNITIES_DATA = [
     officialLink: "https://www.gob.pe/pronabec"
   },
   {
-    id: "demo-opp-01",
-    isDemo: true,
-    featured: true,
-    title: "Cumbre Global de Jóvenes Científicos",
-    shortDescription: "Encuentro internacional de ciencia, investigación escolar y proyectos sostenibles para jóvenes.",
-    description: "Convocatoria demostrativa diseñada para ilustrar una cumbre juvenil donde adolescentes presentan proyectos científicos orientados al cuidado del agua, biodiversidad amazónica y tecnología limpia.",
-    category: "Tecnología y ciencia",
-    programType: "Cumbre / Conferencia",
-    ageGroup: "14–19 años",
-    location: "Internacional",
-    modality: "Virtual",
-    deadline: "Ejemplo referencial (Demo)",
-    institution: "Red Científica Juvenil (Ejemplo Demo)",
-    illustrationKey: "science",
-    imageUrl: "",
-    benefits: [
-      "Acceso a charlas magistrales y mentorías científicas (ejemplo)",
-      "Certificado digital de participación internacional (ejemplo)"
-    ],
-    requirements: [
-      "Tener entre 14 y 19 años (ejemplo)",
-      "Contar con una idea o proyecto escolar de investigación"
-    ],
-    documents: [
-      "Resumen del proyecto en PDF (máx. 2 páginas)",
-      "Autorización simple de apoderado para menores de edad"
-    ],
-    officialLink: "#convocatoria-demo"
-  },
-  {
-    id: "demo-opp-02",
-    isDemo: true,
+    id: "real-onem-minedu",
+    isDemo: false,
     featured: false,
-    title: "Programa de Exploración Vocacional",
-    shortDescription: "Descubre tu vocación profesional con mentorías prácticas y talleres guiados en Loreto.",
-    description: "Programa modelo enfocado en acompañar a estudiantes de secundaria de Loreto para explorar carreras STEM, humanidades, gestión ambiental y habilidades de liderazgo.",
-    category: "Liderazgo",
-    programType: "Programa Vocacional",
+    title: "Olimpiada Nacional Escolar de Matemática (ONEM)",
+    shortDescription: "Competencia oficial del MINEDU para potenciar el pensamiento lógico y talento matemático en secundaria.",
+    description: "Certamen anual organizado por el Ministerio de Educación del Perú en coordinación con la Sociedad Matemática Peruana. Se desarrolla en cuatro etapas (IE, UGEL, DRE Loreto y Etapa Nacional) en categorías Alfa (públicos) y Beta (privados).",
+    category: "Concursos y experiencias",
+    programType: "Concurso Escolar",
     ageGroup: "15–17 años",
     location: "Loreto",
     modality: "Presencial",
-    deadline: "Ejemplo referencial (Demo)",
-    institution: "Iniciativa Vocacional Amazónica (Ejemplo Demo)",
-    illustrationKey: "vocational",
-    imageUrl: "/images/opp-vocational.jpg",
+    deadline: "Calendario oficial MINEDU",
+    institution: "Ministerio de Educación del Perú (MINEDU)",
+    illustrationKey: "science",
+    imageUrl: "",
     benefits: [
-      "Talleres vivenciales de orientación vocacional y proyecto de vida (ejemplo)",
-      "Acompañamiento grupal con profesionales de la región (ejemplo)"
+      "Clasificación regional representando a tu UGEL y a Loreto en la Etapa Nacional",
+      "Proyección hacia selecciones nacionales de olimpiadas internacionales de matemática",
+      "Reconocimiento oficial y diplomas emitidos por el MINEDU"
     ],
     requirements: [
-      "Estudiantes de 15 a 17 años residentes en Loreto (ejemplo)",
-      "Cursar 4° o 5° de secundaria"
+      "Estar matriculado en 1° a 5° de secundaria (Nivel 1: 1°-2°, Nivel 2: 3°-4°, Nivel 3: 5°)",
+      "Participar en categoría Alfa (colegios públicos) o Beta (colegios privados)",
+      "Inscripción mediante la institución educativa y docente asesor"
     ],
     documents: [
-      "Ficha de postulación básica",
-      "Constancia escolar simple"
+      "Registro oficial en la plataforma de concursos educativos del MINEDU",
+      "DNI vigente del estudiante participante"
     ],
-    officialLink: "#convocatoria-demo"
+    officialLink: "https://www.gob.pe/minedu"
   },
   {
-    id: "demo-opp-05",
-    isDemo: true,
+    id: "real-senaju-voluntariado",
+    isDemo: false,
     featured: false,
-    title: "Semillero de Escritura Creativa y Cuentacuentos de la Selva",
-    shortDescription: "Escribe, inspira y comparte relatos amazónicos con mentoría literaria juvenil.",
-    description: "Espacio demostrativo para potenciar la voz creativa de adolescentes y jóvenes mujeres mediante talleres de narrativa, crónica regional y narración oral.",
+    title: "Programa de Voluntariado Juvenil — SENAJU",
+    shortDescription: "Iniciativa nacional del MINEDU para jóvenes de 15 a 29 años que desean liderar acciones comunitarias.",
+    description: "Programa impulsado por la Secretaría Nacional de la Juventud (SENAJU) para promover la participación ciudadana, acción ambiental, alfabetización digital y desarrollo comunitario de jóvenes residentes en todas las regiones del Perú.",
     category: "Mujeres que impulsan",
-    programType: "Semillero Creativo",
-    ageGroup: "12–14 años",
-    location: "Loreto",
+    programType: "Voluntariado Juvenil",
+    ageGroup: "18–28 años",
+    location: "Perú",
     modality: "Híbrida",
-    deadline: "Ejemplo referencial (Demo)",
-    institution: "Colectivo Narradoras del Amazonas (Ejemplo Demo)",
+    deadline: "Convocatoria anual en juventud.gob.pe",
+    institution: "Secretaría Nacional de la Juventud (SENAJU — MINEDU)",
     illustrationKey: "writing",
     imageUrl: "/images/opp-writing.jpg",
     benefits: [
-      "Talleres semanales de escritura creativa y oralidad (ejemplo)",
-      "Publicación digital de antología juvenil (ejemplo)"
+      "Capacitación continua en liderazgo, ciudadanía y gestión de proyectos sociales",
+      "Certificación oficial de horas de voluntariado emitida por SENAJU",
+      "Conexión con redes regionales de juventudes y oportunidades Alianza del Pacífico"
     ],
     requirements: [
-      "Adolescentes de 12 a 14 años apasionadas por la lectura y escritura (ejemplo)",
-      "Permiso de madre, padre o apoderado"
+      "Tener entre 15 y 29 años cumplidos al momento de postular",
+      "Residir en el Perú (o extranjero) con disponibilidad para las actividades",
+      "Consentimiento informado de padre/madre o tutor si tiene entre 15 y 17 años"
     ],
     documents: [
-      "Relato libre de 1 página",
-      "Ficha de registro firmada por apoderado"
+      "Formulario virtual oficial en juventud.gob.pe",
+      "Autorización firmada por apoderado (en caso de menores de 18 años)"
     ],
-    officialLink: "#convocatoria-demo"
+    officialLink: "https://juventud.gob.pe/"
+  },
+  {
+    id: "real-beca-peru",
+    isDemo: false,
+    featured: false,
+    title: "Beca Perú — PRONABEC (Sin límite de edad)",
+    shortDescription: "Becas donadas por universidades e institutos privados del Perú para iniciar o continuar estudios superiores.",
+    description: "Concurso promovido por PRONABEC en alianza con instituciones privadas de educación superior que donan vacantes becadas (cobertura total o parcial de matrícula y pensiones) sin límite de edad y con acompañamiento socioemocional.",
+    category: "Becas y educación",
+    programType: "Beca de Pregrado",
+    ageGroup: "18–28 años",
+    location: "Perú",
+    modality: "Presencial",
+    deadline: "Según momentos de postulación PRONABEC",
+    institution: "PRONABEC & Instituciones Privadas Donantes",
+    illustrationKey: "scholarship",
+    imageUrl: "",
+    benefits: [
+      "Cobertura académica total o parcial según las bases de la institución donante",
+      "Sin límite de edad para postular y con dos momentos de postulación por concurso",
+      "Acompañamiento socioemocional permanente brindado por PRONABEC"
+    ],
+    requirements: [
+      "Tener nacionalidad peruana y haber concluido la educación secundaria",
+      "Contar con constancia de ingreso a una universidad o instituto privado elegible",
+      "Cumplir los criterios académicos de las bases y no tener impedimentos con PRONABEC"
+    ],
+    documents: [
+      "DNI vigente y certificado de estudios secundarios",
+      "Constancia de ingreso emitida por la IES elegible",
+      "Declaraciones juradas en el módulo de postulación de PRONABEC"
+    ],
+    officialLink: "https://www.pronabec.gob.pe/beca-peru/"
   }
 ];

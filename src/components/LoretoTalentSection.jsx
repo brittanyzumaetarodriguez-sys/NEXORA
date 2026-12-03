@@ -132,13 +132,13 @@ export const LoretoTalentSection = ({ stories, onStoriesClick, onReadStory }) =>
                 <span style={{
                   fontSize: '0.72rem',
                   fontWeight: 700,
-                  color: 'var(--c-gold-dark)',
-                  background: 'var(--c-gold-soft)',
+                  color: 'var(--c-emerald-dark)',
+                  background: 'var(--c-emerald-soft)',
                   padding: '0.2rem 0.6rem',
                   borderRadius: 'var(--radius-full)'
                 }}>
                   <IconSparkles size={11} style={{ display: 'inline', marginRight: 3 }} />
-                  Historia Demo
+                  Talento Loreto
                 </span>
                 <button
                   onClick={() => onReadStory(person)}

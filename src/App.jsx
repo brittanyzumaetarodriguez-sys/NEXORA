@@ -13,6 +13,8 @@ import { Footer } from './components/Footer';
 import { OpportunityModal } from './components/OpportunityModal';
 import { FavoritesDrawer } from './components/FavoritesDrawer';
 import { AdminPanel } from './components/AdminPanel';
+import { AuthModal } from './components/AuthModal';
+import { UserProfileModal } from './components/UserProfileModal';
 import { IconCheckCircle } from './components/Icons';
 import { OPPORTUNITIES_DATA } from './data/opportunitiesData';
 import { STORIES_DATA } from './data/storiesData';
@@ -36,9 +38,86 @@ export function App() {
   const [isAdminAuth, setIsAdminAuth] = useState(false);
   const [accessToken, setAccessToken] = useState(null);
 
-  const [favorites, setFavorites] = useState([]);
+  const [currentUser, setCurrentUser] = useState(() => {
+    try {
+      const saved = localStorage.getItem('nexora_user');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
+  const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [selectedInterests, setSelectedInterests] = useState(() => {
+    try {
+      const saved = localStorage.getItem('nexora_interests');
+      return saved ? JSON.parse(saved) : ['Becas y educación', 'Tecnología y ciencia'];
+    } catch {
+      return ['Becas y educación', 'Tecnología y ciencia'];
+    }
+  });
+  const [notifPrefs, setNotifPrefs] = useState(() => {
+    try {
+      const saved = localStorage.getItem('nexora_notif_prefs');
+      return saved ? JSON.parse(saved) : { emailAlerts: true, deadlineReminders: true, weeklyDigest: false };
+    } catch {
+      return { emailAlerts: true, deadlineReminders: true, weeklyDigest: false };
+    }
+  });
+  const [notifications, setNotifications] = useState([
+    {
+      id: 'notif-1',
+      title: 'Beca 18 — PRONABEC disponible',
+      message: 'Revisa los requisitos y modalidades amazónicas (CNA y EIB) en NEXORA.',
+      date: 'Hoy',
+      read: false,
+      opportunityId: 'real-beca18'
+    },
+    {
+      id: 'notif-2',
+      title: 'StartUp Perú — Emprendimientos Innovadores',
+      message: 'Convocatoria afín a tu interés en Tecnología y Emprendimiento.',
+      date: 'Ayer',
+      read: false,
+      opportunityId: 'real-startup-peru'
+    }
+  ]);
+
+  const [favorites, setFavorites] = useState(() => {
+    try {
+      const saved = localStorage.getItem('nexora_favorites');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
   const [toastMessage, setToastMessage] = useState('');
   const [toastVisible, setToastVisible] = useState(false);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('nexora_favorites', JSON.stringify(favorites));
+    } catch { /* ignore */ }
+  }, [favorites]);
+
+  useEffect(() => {
+    try {
+      if (currentUser) localStorage.setItem('nexora_user', JSON.stringify(currentUser));
+      else localStorage.removeItem('nexora_user');
+    } catch { /* ignore */ }
+  }, [currentUser]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('nexora_interests', JSON.stringify(selectedInterests));
+    } catch { /* ignore */ }
+  }, [selectedInterests]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('nexora_notif_prefs', JSON.stringify(notifPrefs));
+    } catch { /* ignore */ }
+  }, [notifPrefs]);
 
   useEffect(() => {
     dataService.fetchAll().then((res) => {
@@ -142,9 +221,15 @@ export function App() {
       <Navbar
         favoritesCount={favorites.length}
         onOpenFavorites={() => setIsFavoritesOpen(true)}
-        onQuickSearchClick={() => scrollToSection('oportunidades')}
-        onOpenAdmin={() => setIsAdminOpen(true)}
-        isAdminAuth={isAdminAuth}
+        currentUser={currentUser}
+        unreadNotificationsCount={notifications.filter((n) => !n.read).length}
+        onOpenUserAccount={() => {
+          if (currentUser) {
+            setIsProfileOpen(true);
+          } else {
+            setIsAuthOpen(true);
+          }
+        }}
       />
 
       <main>
@@ -290,6 +375,62 @@ export function App() {
         onAddCategory={handleAddCategory}
         onDeleteCategory={handleDeleteCategory}
         onShowToast={showToast}
+      />
+
+      <AuthModal
+        isOpen={isAuthOpen}
+        onClose={() => setIsAuthOpen(false)}
+        onAuthComplete={(userObj) => {
+          setCurrentUser(userObj);
+          setIsProfileOpen(true);
+        }}
+        onShowToast={showToast}
+      />
+
+      <UserProfileModal
+        key={currentUser?.email || 'guest'}
+        isOpen={isProfileOpen}
+        onClose={() => setIsProfileOpen(false)}
+        user={currentUser}
+        onUpdateUser={(updated) => {
+          setCurrentUser(updated);
+          showToast('Perfil actualizado correctamente.');
+        }}
+        onLogout={() => {
+          setCurrentUser(null);
+          setIsProfileOpen(false);
+          showToast('Sesión cerrada.');
+        }}
+        categories={categories}
+        selectedInterests={selectedInterests}
+        onToggleInterest={(catName) => {
+          setSelectedInterests((prev) =>
+            prev.includes(catName) ? prev.filter((c) => c !== catName) : [...prev, catName]
+          );
+        }}
+        onApplyInterestsToFeed={(catName) => {
+          setSelectedCategory(catName);
+          scrollToSection('oportunidades');
+          showToast(`Mostrando oportunidades de ${catName}`);
+        }}
+        notifPrefs={notifPrefs}
+        onToggleNotifPref={(key) => {
+          setNotifPrefs((prev) => ({ ...prev, [key]: !prev[key] }));
+          showToast('Preferencia de notificación actualizada.');
+        }}
+        notifications={notifications}
+        onMarkAllRead={() => {
+          setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+          showToast('Notificaciones marcadas como leídas.');
+        }}
+        onOpenOpportunityById={(oppId) => {
+          const found = opportunities.find((o) => o.id === oppId);
+          if (found) {
+            setActiveOpportunity(found);
+            setIsModalOpen(true);
+          }
+        }}
+        favoritesCount={favorites.length}
       />
 
       <div className={`toast-notice ${toastVisible ? 'show' : ''}`} role="alert">

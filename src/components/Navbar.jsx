@@ -13,7 +13,13 @@ import {
   IconInfo
 } from './Icons';
 
-export const Navbar = ({ favoritesCount, onOpenFavorites, onOpenAdmin, isAdminAuth }) => {
+export const Navbar = ({
+  favoritesCount,
+  onOpenFavorites,
+  currentUser,
+  unreadNotificationsCount = 0,
+  onOpenUserAccount
+}) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
@@ -21,7 +27,7 @@ export const Navbar = ({ favoritesCount, onOpenFavorites, onOpenAdmin, isAdminAu
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 24);
     const handleResize = () => {
-      if (window.innerWidth > 1160) setMobileMenuOpen(false);
+      if (window.innerWidth > 1120) setMobileMenuOpen(false);
     };
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') setMobileMenuOpen(false);
@@ -63,7 +69,7 @@ export const Navbar = ({ favoritesCount, onOpenFavorites, onOpenAdmin, isAdminAu
       <header className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
         <div className="container navbar-inner">
           {/* Logotipo NEXORA */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem', flexShrink: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexShrink: 0 }}>
             <a
               href="#hero"
               onClick={(e) => { e.preventDefault(); handleNavClick('hero'); }}
@@ -73,9 +79,9 @@ export const Navbar = ({ favoritesCount, onOpenFavorites, onOpenAdmin, isAdminAu
                 src="/images/nexora-icon.jpg"
                 alt="Logo NEXORA"
                 style={{
-                  width: 42,
-                  height: 42,
-                  borderRadius: 12,
+                  width: 40,
+                  height: 40,
+                  borderRadius: 11,
                   objectFit: 'cover',
                   boxShadow: '0 4px 12px rgba(6, 78, 59, 0.18)',
                   flexShrink: 0
@@ -89,7 +95,7 @@ export const Navbar = ({ favoritesCount, onOpenFavorites, onOpenAdmin, isAdminAu
             <span className="nav-divider" />
           </div>
 
-          {/* Navegación Desktop con iconos */}
+          {/* Navegación Desktop centrada */}
           <nav className="nav-desktop" aria-label="Menú principal">
             <ul className="nav-links">
               {navItems.map((item) => (
@@ -107,7 +113,7 @@ export const Navbar = ({ favoritesCount, onOpenFavorites, onOpenAdmin, isAdminAu
             </ul>
           </nav>
 
-          {/* Acciones Derecha */}
+          {/* Acciones Derecha (solo Guardados e Ingresar/Perfil) */}
           <div className="nav-actions">
             <span className="nav-divider" />
 
@@ -123,13 +129,25 @@ export const Navbar = ({ favoritesCount, onOpenFavorites, onOpenAdmin, isAdminAu
             </button>
 
             <button
-              onClick={onOpenAdmin}
+              onClick={onOpenUserAccount}
               className="nav-admin-btn"
-              title="Acceso administrador"
-              aria-label="Acceso administrador"
+              style={{
+                background: currentUser ? 'var(--c-emerald-soft)' : 'var(--c-emerald-dark)',
+                color: currentUser ? 'var(--c-emerald-dark)' : '#FFFFFF',
+                borderColor: currentUser ? 'rgba(4, 120, 87, 0.25)' : 'var(--c-emerald-dark)'
+              }}
+              title={currentUser ? 'Mi perfil y notificaciones' : 'Iniciar sesión o registrarse'}
+              aria-label={currentUser ? 'Mi perfil' : 'Ingresar'}
             >
               <IconUser size={16} />
-              <span className="nav-admin-label">{isAdminAuth ? 'Panel Admin' : 'Admin'}</span>
+              <span className="nav-fav-label">
+                {currentUser ? currentUser.name.split(' ')[0] : 'Ingresar'}
+              </span>
+              {currentUser && unreadNotificationsCount > 0 && (
+                <span className="fav-counter" style={{ background: 'var(--c-gold)', color: 'var(--c-emerald-dark)' }}>
+                  {unreadNotificationsCount}
+                </span>
+              )}
             </button>
 
             <button
@@ -189,12 +207,12 @@ export const Navbar = ({ favoritesCount, onOpenFavorites, onOpenAdmin, isAdminAu
             <span>Guardados ({favoritesCount})</span>
           </button>
           <button
-            onClick={() => { setMobileMenuOpen(false); onOpenAdmin(); }}
+            onClick={() => { setMobileMenuOpen(false); onOpenUserAccount(); }}
             className="btn btn-primary"
             style={{ width: '100%' }}
           >
             <IconUser size={16} />
-            <span>Panel Administrador</span>
+            <span>{currentUser ? `Mi Perfil (${currentUser.name.split(' ')[0]})` : 'Ingresar / Registrarme'}</span>
           </button>
         </div>
       </aside>

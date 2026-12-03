@@ -6,7 +6,9 @@ import {
   IconEdit,
   IconTrash,
   IconStar,
-  IconInfo
+  IconInfo,
+  IconMail,
+  IconLock
 } from './Icons';
 import { dataService, isSupabaseConfigured } from '../services/dataService';
 
@@ -16,6 +18,7 @@ const EMPTY_OPP = {
   shortDescription: '',
   description: '',
   category: 'Tecnología y ciencia',
+  programType: 'Programa Vocacional',
   ageGroup: '15–17 años',
   location: 'Loreto',
   modality: 'Virtual',
@@ -70,7 +73,6 @@ export const AdminPanel = ({
   const [authError, setAuthError] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
 
-  // Formularios
   const [editingOpp, setEditingOpp] = useState(null);
   const [editingStory, setEditingStory] = useState(null);
   const [newCatName, setNewCatName] = useState('');
@@ -87,7 +89,7 @@ export const AdminPanel = ({
     setAuthLoading(false);
     if (result.ok) {
       onAuthSuccess(result.accessToken);
-      onShowToast('Sesión iniciada correctamente.');
+      onShowToast('Sesión de administrador iniciada.');
     } else {
       setAuthError(result.error);
     }
@@ -141,14 +143,7 @@ export const AdminPanel = ({
     setNewCatDesc('');
   };
 
-  const inputStyle = {
-    width: '100%',
-    padding: '0.6rem 0.85rem',
-    borderRadius: 'var(--radius-sm)',
-    border: '1.5px solid var(--c-border)',
-    background: 'var(--c-cream)',
-    fontSize: '0.9rem'
-  };
+  const featuredCount = opportunities.filter((o) => o.featured).length;
 
   return (
     <div
@@ -157,28 +152,29 @@ export const AdminPanel = ({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal-content" role="dialog" aria-modal="true" style={{ maxWidth: 940 }}>
+      <div className="modal-content" role="dialog" aria-modal="true" style={{ maxWidth: 960 }}>
         {/* Header */}
-        <div className="modal-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
+        <div className="modal-header" style={{ background: 'linear-gradient(135deg, #F3FAF6 0%, #FAF8F5 100%)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <div style={{
-              width: 40,
-              height: 40,
+              width: 42,
+              height: 42,
               borderRadius: 12,
               background: 'var(--c-emerald-dark)',
               color: 'var(--c-gold)',
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'center'
+              justifyContent: 'center',
+              flexShrink: 0
             }}>
               <IconShield size={20} />
             </div>
             <div>
-              <h2 style={{ fontSize: '1.3rem' }}>Panel de Administración NEXORA</h2>
+              <h2 style={{ fontSize: '1.28rem' }}>Panel de Administración NEXORA</h2>
               <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
                 {isSupabaseConfigured
                   ? 'Conectado a Supabase (PostgreSQL + Auth)'
-                  : 'Modo Demo sin servidor (cambios temporales en memoria)'}
+                  : 'Modo Demo en memoria (configura Supabase para persistencia compartida)'}
               </p>
             </div>
           </div>
@@ -219,26 +215,32 @@ export const AdminPanel = ({
 
               {isSupabaseConfigured ? (
                 <form onSubmit={handleRealLogin} style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-                  <div>
-                    <label style={{ fontSize: '0.84rem', fontWeight: 600 }}>Correo administrador</label>
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      style={inputStyle}
-                      placeholder="admin@nexora.pe"
-                    />
+                  <div className="nx-field-group">
+                    <label className="nx-label">Correo administrador</label>
+                    <div className="nx-input-wrap">
+                      <span className="nx-input-icon"><IconMail size={16} /></span>
+                      <input
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className="nx-input with-icon"
+                        placeholder="admin@nexora.pe"
+                      />
+                    </div>
                   </div>
-                  <div>
-                    <label style={{ fontSize: '0.84rem', fontWeight: 600 }}>Contraseña</label>
-                    <input
-                      type="password"
-                      required
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      style={inputStyle}
-                    />
+                  <div className="nx-field-group">
+                    <label className="nx-label">Contraseña</label>
+                    <div className="nx-input-wrap">
+                      <span className="nx-input-icon"><IconLock size={16} /></span>
+                      <input
+                        type="password"
+                        required
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        className="nx-input with-icon"
+                      />
+                    </div>
                   </div>
                   {authError && <p style={{ color: '#B91C1C', fontSize: '0.84rem', fontWeight: 600 }}>{authError}</p>}
                   <button type="submit" disabled={authLoading} className="btn btn-primary" style={{ width: '100%' }}>
@@ -257,19 +259,46 @@ export const AdminPanel = ({
             </div>
           ) : (
             <div>
-              {/* Tabs */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.25rem', borderBottom: '1px solid var(--c-border)', paddingBottom: '0.85rem' }}>
+              {/* Resumen rápido */}
+              <div className="nx-admin-stats">
+                <div className="nx-admin-stat-card">
+                  <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontWeight: 600 }}>Oportunidades</div>
+                  <div style={{ fontFamily: 'var(--font-heading)', fontSize: '1.35rem', fontWeight: 800, color: 'var(--c-emerald-dark)' }}>
+                    {opportunities.length}
+                  </div>
+                </div>
+                <div className="nx-admin-stat-card">
+                  <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontWeight: 600 }}>Destacadas</div>
+                  <div style={{ fontFamily: 'var(--font-heading)', fontSize: '1.35rem', fontWeight: 800, color: 'var(--c-gold-dark)' }}>
+                    {featuredCount}
+                  </div>
+                </div>
+                <div className="nx-admin-stat-card">
+                  <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontWeight: 600 }}>Historias</div>
+                  <div style={{ fontFamily: 'var(--font-heading)', fontSize: '1.35rem', fontWeight: 800, color: 'var(--c-emerald)' }}>
+                    {stories.length}
+                  </div>
+                </div>
+                <div className="nx-admin-stat-card">
+                  <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontWeight: 600 }}>Categorías</div>
+                  <div style={{ fontFamily: 'var(--font-heading)', fontSize: '1.35rem', fontWeight: 800, color: 'var(--c-emerald-dark)' }}>
+                    {categories.length}
+                  </div>
+                </div>
+              </div>
+
+              {/* Pestañas */}
+              <div className="nx-tabs-bar" style={{ marginBottom: '1.25rem', width: 'fit-content' }}>
                 {[
-                  { id: 'opportunities', label: `Oportunidades (${opportunities.length})` },
-                  { id: 'stories', label: `Historias (${stories.length})` },
-                  { id: 'categories', label: `Categorías (${categories.length})` },
-                  { id: 'config', label: 'Base de datos y Seguridad' }
+                  { id: 'opportunities', label: 'Oportunidades' },
+                  { id: 'stories', label: 'Historias' },
+                  { id: 'categories', label: 'Categorías' },
+                  { id: 'config', label: 'Base de datos' }
                 ].map((tab) => (
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`btn ${activeTab === tab.id ? 'btn-primary' : 'btn-outline'}`}
-                    style={{ padding: '0.45rem 1rem', fontSize: '0.84rem' }}
+                    className={`nx-tab-btn ${activeTab === tab.id ? 'active' : ''}`}
                   >
                     {tab.label}
                   </button>
@@ -281,8 +310,8 @@ export const AdminPanel = ({
                 <div>
                   {!editingOpp ? (
                     <>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                        <h3 style={{ fontSize: '1.05rem' }}>Gestionar oportunidades</h3>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+                        <h3 style={{ fontSize: '1.05rem' }}>Catálogo de oportunidades</h3>
                         <button
                           onClick={() => setEditingOpp({ ...EMPTY_OPP })}
                           className="btn btn-primary"
@@ -351,52 +380,52 @@ export const AdminPanel = ({
                       </div>
                     </>
                   ) : (
-                    <form onSubmit={handleOppSubmit} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem' }}>
-                      <div style={{ gridColumn: '1 / -1' }}>
-                        <label style={{ fontSize: '0.82rem', fontWeight: 600 }}>Nombre de la oportunidad *</label>
-                        <input required style={inputStyle} value={editingOpp.title} onChange={(e) => setEditingOpp({ ...editingOpp, title: e.target.value })} />
+                    <form onSubmit={handleOppSubmit} style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0.85rem' }}>
+                      <div className="nx-field-group" style={{ gridColumn: '1 / -1' }}>
+                        <label className="nx-label">Nombre de la oportunidad *</label>
+                        <input required className="nx-input" value={editingOpp.title} onChange={(e) => setEditingOpp({ ...editingOpp, title: e.target.value })} />
                       </div>
-                      <div style={{ gridColumn: '1 / -1' }}>
-                        <label style={{ fontSize: '0.82rem', fontWeight: 600 }}>Descripción breve (máx. 2 líneas) *</label>
-                        <input required style={inputStyle} value={editingOpp.shortDescription} onChange={(e) => setEditingOpp({ ...editingOpp, shortDescription: e.target.value })} />
+                      <div className="nx-field-group" style={{ gridColumn: '1 / -1' }}>
+                        <label className="nx-label">Descripción breve (máx. 2 líneas) *</label>
+                        <input required className="nx-input" value={editingOpp.shortDescription} onChange={(e) => setEditingOpp({ ...editingOpp, shortDescription: e.target.value })} />
                       </div>
-                      <div>
-                        <label style={{ fontSize: '0.82rem', fontWeight: 600 }}>Categoría</label>
-                        <select style={inputStyle} value={editingOpp.category} onChange={(e) => setEditingOpp({ ...editingOpp, category: e.target.value })}>
+                      <div className="nx-field-group">
+                        <label className="nx-label">Categoría</label>
+                        <select className="nx-input" value={editingOpp.category} onChange={(e) => setEditingOpp({ ...editingOpp, category: e.target.value })}>
                           {categories.map((c) => <option key={c.id} value={c.name}>{c.name}</option>)}
                         </select>
                       </div>
-                      <div>
-                        <label style={{ fontSize: '0.82rem', fontWeight: 600 }}>Modalidad</label>
-                        <select style={inputStyle} value={editingOpp.modality} onChange={(e) => setEditingOpp({ ...editingOpp, modality: e.target.value })}>
+                      <div className="nx-field-group">
+                        <label className="nx-label">Modalidad</label>
+                        <select className="nx-input" value={editingOpp.modality} onChange={(e) => setEditingOpp({ ...editingOpp, modality: e.target.value })}>
                           <option value="Presencial">Presencial</option>
                           <option value="Virtual">Virtual</option>
                           <option value="Híbrida">Híbrida</option>
                         </select>
                       </div>
-                      <div>
-                        <label style={{ fontSize: '0.82rem', fontWeight: 600 }}>Edad requerida</label>
-                        <input style={inputStyle} value={editingOpp.ageGroup} onChange={(e) => setEditingOpp({ ...editingOpp, ageGroup: e.target.value })} placeholder="Ej. 15–17 años" />
+                      <div className="nx-field-group">
+                        <label className="nx-label">Edad requerida</label>
+                        <input className="nx-input" value={editingOpp.ageGroup} onChange={(e) => setEditingOpp({ ...editingOpp, ageGroup: e.target.value })} placeholder="Ej. 15–17 años" />
                       </div>
-                      <div>
-                        <label style={{ fontSize: '0.82rem', fontWeight: 600 }}>Ubicación</label>
-                        <input style={inputStyle} value={editingOpp.location} onChange={(e) => setEditingOpp({ ...editingOpp, location: e.target.value })} placeholder="Ej. Loreto / Perú / Internacional" />
+                      <div className="nx-field-group">
+                        <label className="nx-label">Ubicación</label>
+                        <input className="nx-input" value={editingOpp.location} onChange={(e) => setEditingOpp({ ...editingOpp, location: e.target.value })} placeholder="Ej. Loreto / Perú / Internacional" />
                       </div>
-                      <div>
-                        <label style={{ fontSize: '0.82rem', fontWeight: 600 }}>Fecha límite</label>
-                        <input style={inputStyle} value={editingOpp.deadline} onChange={(e) => setEditingOpp({ ...editingOpp, deadline: e.target.value })} placeholder="Ej. 30 de Agosto" />
+                      <div className="nx-field-group">
+                        <label className="nx-label">Fecha límite</label>
+                        <input className="nx-input" value={editingOpp.deadline} onChange={(e) => setEditingOpp({ ...editingOpp, deadline: e.target.value })} placeholder="Ej. 30 de Agosto" />
                       </div>
-                      <div>
-                        <label style={{ fontSize: '0.82rem', fontWeight: 600 }}>Institución organizadora</label>
-                        <input style={inputStyle} value={editingOpp.institution} onChange={(e) => setEditingOpp({ ...editingOpp, institution: e.target.value })} />
+                      <div className="nx-field-group">
+                        <label className="nx-label">Institución organizadora</label>
+                        <input className="nx-input" value={editingOpp.institution} onChange={(e) => setEditingOpp({ ...editingOpp, institution: e.target.value })} />
                       </div>
-                      <div>
-                        <label style={{ fontSize: '0.82rem', fontWeight: 600 }}>URL de imagen (opcional)</label>
-                        <input style={inputStyle} value={editingOpp.imageUrl} onChange={(e) => setEditingOpp({ ...editingOpp, imageUrl: e.target.value })} placeholder="https://..." />
+                      <div className="nx-field-group">
+                        <label className="nx-label">URL de imagen (opcional)</label>
+                        <input className="nx-input" value={editingOpp.imageUrl} onChange={(e) => setEditingOpp({ ...editingOpp, imageUrl: e.target.value })} placeholder="/images/... o https://..." />
                       </div>
-                      <div>
-                        <label style={{ fontSize: '0.82rem', fontWeight: 600 }}>Ilustración base</label>
-                        <select style={inputStyle} value={editingOpp.illustrationKey} onChange={(e) => setEditingOpp({ ...editingOpp, illustrationKey: e.target.value })}>
+                      <div className="nx-field-group">
+                        <label className="nx-label">Ilustración base</label>
+                        <select className="nx-input" value={editingOpp.illustrationKey} onChange={(e) => setEditingOpp({ ...editingOpp, illustrationKey: e.target.value })}>
                           <option value="science">Ciencia</option>
                           <option value="vocational">Vocacional / Liderazgo</option>
                           <option value="startup">Emprendimiento</option>
@@ -405,25 +434,25 @@ export const AdminPanel = ({
                           <option value="contest">Concurso / Trofeo</option>
                         </select>
                       </div>
-                      <div style={{ gridColumn: '1 / -1' }}>
-                        <label style={{ fontSize: '0.82rem', fontWeight: 600 }}>Descripción completa</label>
-                        <textarea rows={3} style={inputStyle} value={editingOpp.description} onChange={(e) => setEditingOpp({ ...editingOpp, description: e.target.value })} />
+                      <div className="nx-field-group" style={{ gridColumn: '1 / -1' }}>
+                        <label className="nx-label">Descripción completa</label>
+                        <textarea rows={3} className="nx-input" value={editingOpp.description} onChange={(e) => setEditingOpp({ ...editingOpp, description: e.target.value })} />
                       </div>
-                      <div>
-                        <label style={{ fontSize: '0.82rem', fontWeight: 600 }}>Beneficios (1 por línea)</label>
-                        <textarea rows={3} style={inputStyle} value={editingOpp.benefitsText} onChange={(e) => setEditingOpp({ ...editingOpp, benefitsText: e.target.value })} />
+                      <div className="nx-field-group">
+                        <label className="nx-label">Beneficios (1 por línea)</label>
+                        <textarea rows={3} className="nx-input" value={editingOpp.benefitsText} onChange={(e) => setEditingOpp({ ...editingOpp, benefitsText: e.target.value })} />
                       </div>
-                      <div>
-                        <label style={{ fontSize: '0.82rem', fontWeight: 600 }}>Requisitos (1 por línea)</label>
-                        <textarea rows={3} style={inputStyle} value={editingOpp.requirementsText} onChange={(e) => setEditingOpp({ ...editingOpp, requirementsText: e.target.value })} />
+                      <div className="nx-field-group">
+                        <label className="nx-label">Requisitos (1 por línea)</label>
+                        <textarea rows={3} className="nx-input" value={editingOpp.requirementsText} onChange={(e) => setEditingOpp({ ...editingOpp, requirementsText: e.target.value })} />
                       </div>
-                      <div>
-                        <label style={{ fontSize: '0.82rem', fontWeight: 600 }}>Documentos (1 por línea)</label>
-                        <textarea rows={2} style={inputStyle} value={editingOpp.documentsText} onChange={(e) => setEditingOpp({ ...editingOpp, documentsText: e.target.value })} />
+                      <div className="nx-field-group">
+                        <label className="nx-label">Documentos (1 por línea)</label>
+                        <textarea rows={2} className="nx-input" value={editingOpp.documentsText} onChange={(e) => setEditingOpp({ ...editingOpp, documentsText: e.target.value })} />
                       </div>
-                      <div>
-                        <label style={{ fontSize: '0.82rem', fontWeight: 600 }}>Enlace oficial</label>
-                        <input style={inputStyle} value={editingOpp.officialLink} onChange={(e) => setEditingOpp({ ...editingOpp, officialLink: e.target.value })} placeholder="https://..." />
+                      <div className="nx-field-group">
+                        <label className="nx-label">Enlace oficial</label>
+                        <input className="nx-input" value={editingOpp.officialLink} onChange={(e) => setEditingOpp({ ...editingOpp, officialLink: e.target.value })} placeholder="https://..." />
                       </div>
 
                       <div style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '0.5rem' }}>
@@ -441,7 +470,7 @@ export const AdminPanel = ({
                   {!editingStory ? (
                     <>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                        <h3 style={{ fontSize: '1.05rem' }}>Gestionar historias juveniles</h3>
+                        <h3 style={{ fontSize: '1.05rem' }}>Historias juveniles</h3>
                         <button
                           onClick={() => setEditingStory({ ...EMPTY_STORY })}
                           className="btn btn-primary"
@@ -466,7 +495,7 @@ export const AdminPanel = ({
                             }}
                           >
                             <div>
-                              <div style={{ fontWeight: 700, fontSize: '0.94rem' }}>{st.name} — {st.title}</div>
+                              <div style={{ fontWeight: 700, fontSize: '0.94rem', color: 'var(--c-emerald-dark)' }}>{st.name} — {st.title}</div>
                               <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>{st.tag} • {st.location}</div>
                             </div>
                             <div style={{ display: 'flex', gap: '0.4rem' }}>
@@ -478,30 +507,30 @@ export const AdminPanel = ({
                       </div>
                     </>
                   ) : (
-                    <form onSubmit={handleStorySubmit} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem' }}>
-                      <div>
-                        <label style={{ fontSize: '0.82rem', fontWeight: 600 }}>Nombre *</label>
-                        <input required style={inputStyle} value={editingStory.name} onChange={(e) => setEditingStory({ ...editingStory, name: e.target.value })} />
+                    <form onSubmit={handleStorySubmit} style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0.85rem' }}>
+                      <div className="nx-field-group">
+                        <label className="nx-label">Nombre *</label>
+                        <input required className="nx-input" value={editingStory.name} onChange={(e) => setEditingStory({ ...editingStory, name: e.target.value })} />
                       </div>
-                      <div>
-                        <label style={{ fontSize: '0.82rem', fontWeight: 600 }}>Edad</label>
-                        <input style={inputStyle} value={editingStory.age} onChange={(e) => setEditingStory({ ...editingStory, age: e.target.value })} placeholder="18 años" />
+                      <div className="nx-field-group">
+                        <label className="nx-label">Edad</label>
+                        <input className="nx-input" value={editingStory.age} onChange={(e) => setEditingStory({ ...editingStory, age: e.target.value })} placeholder="18 años" />
                       </div>
-                      <div>
-                        <label style={{ fontSize: '0.82rem', fontWeight: 600 }}>Título de la historia *</label>
-                        <input required style={inputStyle} value={editingStory.title} onChange={(e) => setEditingStory({ ...editingStory, title: e.target.value })} />
+                      <div className="nx-field-group">
+                        <label className="nx-label">Título de la historia *</label>
+                        <input required className="nx-input" value={editingStory.title} onChange={(e) => setEditingStory({ ...editingStory, title: e.target.value })} />
                       </div>
-                      <div>
-                        <label style={{ fontSize: '0.82rem', fontWeight: 600 }}>URL de fotografía (opcional)</label>
-                        <input style={inputStyle} value={editingStory.imageUrl} onChange={(e) => setEditingStory({ ...editingStory, imageUrl: e.target.value })} placeholder="https://..." />
+                      <div className="nx-field-group">
+                        <label className="nx-label">URL de fotografía (opcional)</label>
+                        <input className="nx-input" value={editingStory.imageUrl} onChange={(e) => setEditingStory({ ...editingStory, imageUrl: e.target.value })} placeholder="/images/... o https://..." />
                       </div>
-                      <div style={{ gridColumn: '1 / -1' }}>
-                        <label style={{ fontSize: '0.82rem', fontWeight: 600 }}>Descripción breve *</label>
-                        <input required style={inputStyle} value={editingStory.shortDescription} onChange={(e) => setEditingStory({ ...editingStory, shortDescription: e.target.value })} />
+                      <div className="nx-field-group" style={{ gridColumn: '1 / -1' }}>
+                        <label className="nx-label">Descripción breve *</label>
+                        <input required className="nx-input" value={editingStory.shortDescription} onChange={(e) => setEditingStory({ ...editingStory, shortDescription: e.target.value })} />
                       </div>
-                      <div style={{ gridColumn: '1 / -1' }}>
-                        <label style={{ fontSize: '0.82rem', fontWeight: 600 }}>Historia completa</label>
-                        <textarea rows={3} style={inputStyle} value={editingStory.fullStory} onChange={(e) => setEditingStory({ ...editingStory, fullStory: e.target.value })} />
+                      <div className="nx-field-group" style={{ gridColumn: '1 / -1' }}>
+                        <label className="nx-label">Historia completa</label>
+                        <textarea rows={3} className="nx-input" value={editingStory.fullStory} onChange={(e) => setEditingStory({ ...editingStory, fullStory: e.target.value })} />
                       </div>
                       <div style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
                         <button type="button" onClick={() => setEditingStory(null)} className="btn btn-outline">Cancelar</button>
@@ -518,19 +547,22 @@ export const AdminPanel = ({
                   <form onSubmit={handleCategorySubmit} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', marginBottom: '1.25rem' }}>
                     <input
                       required
-                      style={{ ...inputStyle, flex: 1, minWidth: 180 }}
+                      className="nx-input"
+                      style={{ flex: 1, minWidth: 180 }}
                       value={newCatName}
                       onChange={(e) => setNewCatName(e.target.value)}
                       placeholder="Nombre de nueva categoría"
                     />
                     <input
-                      style={{ ...inputStyle, width: 140 }}
+                      className="nx-input"
+                      style={{ width: 140 }}
                       value={newCatBadge}
                       onChange={(e) => setNewCatBadge(e.target.value)}
                       placeholder="Etiqueta"
                     />
                     <input
-                      style={{ ...inputStyle, flex: 1, minWidth: 200 }}
+                      className="nx-input"
+                      style={{ flex: 1, minWidth: 200 }}
                       value={newCatDesc}
                       onChange={(e) => setNewCatDesc(e.target.value)}
                       placeholder="Descripción breve"
@@ -556,7 +588,7 @@ export const AdminPanel = ({
                         }}
                       >
                         <div>
-                          <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>{cat.name}</div>
+                          <div style={{ fontWeight: 700, fontSize: '0.92rem', color: 'var(--c-emerald-dark)' }}>{cat.name}</div>
                           <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{cat.badge}</div>
                         </div>
                         <button onClick={() => onDeleteCategory(cat.id)} className="nav-icon-btn" style={{ color: '#B91C1C' }} title="Eliminar">
@@ -589,4 +621,3 @@ export const AdminPanel = ({
     </div>
   );
 };
-
